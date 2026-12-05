@@ -1,0 +1,13 @@
+{
+  "name": "studio-os",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "backlog": "node scripts/build-backlog.mjs && node scripts/build-seed.mjs",
+    "db:reset": "scripts/db-reset.sh studio_dev",
+    "test:db": "scripts/db-reset.sh studio_test && node --test --test-concurrency=1 tests/db/*.test.js"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}
