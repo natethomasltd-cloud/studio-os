@@ -1,0 +1,42 @@
+# Decision Log
+
+Every architectural and commercial decision, with status. Approved decisions change only by a new entry that supersedes them. The full reasoning lives in the architecture plan (Claude Doc "Studio OS — Architecture & Implementation Strategy").
+
+Status: Approved · Proposed · Open · Superseded
+
+| ID | Decision | Why | Status |
+| --- | --- | --- | --- |
+| D-01 | Thin complete lifecycle (R0–R4) before deepening any module. 6–8 weeks is a target, not a fixed date; no cuts to security or integrity to hit it. Selling may start now. | Avoid building delivery tools while delivering a paid app (AMD-OW-001, AMD-FD-001) | Approved |
+| D-02 | Next.js + TypeScript + PostgreSQL (Supabase) + Vercel, code on GitHub | Transactions, constraints and row policies; data and code portable | Approved in principle |
+| D-03 | Private repo `studio-os` under `natethomasltd-cloud`; independent of Vigilem and Clearbook; movable to a company organization later | Founder decision | Approved |
+| D-04 | One Engagement record from lead to warranty; Application outlives it | No duplicate history at conversion | Approved (OVERWATCH) |
+| D-05 | One Quote engine: proposals, change orders, work orders | One place for price | Approved (OVERWATCH) |
+| D-06 | Versioned scope baseline is the source of truth for what was bought | Ends scope arguments | Approved (OVERWATCH) |
+| D-07 | Transactional outbox; code handlers first, admin-built rules later | Nothing lost, no extra vendor | Approved (OVERWATCH) |
+| D-08 | Base44 is a design sketchpad, not the system of record for Studio OS | Base44 can't enforce the integrity rules | Approved (OVERWATCH) |
+| D-09 | Delivered customer code is licensed, never sold; studio keeps all IP | Founder decision | Approved |
+| D-10 | Customer apps built on Base44 or the coded stack, chosen per job | Founder decision | Approved |
+| D-11 | Maintenance plans exclude hosting; hosting billed separately | Founder decision (see D-26) | Approved |
+| D-12 | Internal-only data in tables customers can't read at all | Row policies don't hide columns | Approved (OVERWATCH) |
+| D-13 | No paid infrastructure or paid API without founder approval | Founder instruction | Approved |
+| D-14 | Demo organization is Ridgeline Waste, synthetic data only | No real customer data in demos | Approved |
+| D-15 | One checklist engine with templates | Same evidence rules everywhere | Proposed |
+| D-16 | Marketplace ships with R2, on the Quote engine | AMD-OW-002 | Proposed |
+| D-17 | Blueprint records from engagement 1; Draft until reused | AMD-OW-003 | Proposed |
+| D-18 | Proposal revisions replace; change orders add; accepted baselines never change | AMD-OW-004 | Proposed |
+| D-19 | Outbox delivery is at-least-once with idempotent business effects | AMD-OW-004 | Proposed |
+| D-20 | Money is a top-level nav item; cash only from a dated manual entry | AMD-OW-005 | Proposed |
+| D-21 | Four environments; only production holds real data; production keys only in production | AMD-OW-004, 006 | Proposed |
+| D-22 | Design handoff: Base44 sketches read through the connector, rebuilt on gallery components | AMD-OW-006 | Proposed |
+| D-23 | Full MFA or secure step-up for proposal acceptance, change orders and financial commitments; none for ordinary portal use; staff MFA mandatory | Founder decision | Approved |
+| D-24 | Fee types kept separate; commercial terms versioned and snapshotted per agreement | AMD-OW-007 | Proposed |
+| D-25 | Portability documented per service; no claim of full vendor independence | AMD-OW-008 | Proposed |
+| D-26 | Studio-managed hosting by default, customer-managed when it fits; billed separately; isolated per customer; terms set before the first contract | Founder decision | Approved |
+| D-27 | Founder time: 50% Studio OS, 30% Vigilem, 20% sales; adjustable | Founder decision | Approved |
+| D-28 | Branding is configuration: studio name, logo, portal identity, email sender and domain live in settings | Founder decision | Approved |
+| D-29 | Founder hours and engineering hours tracked separately; parallel agent tracks on a frozen schema | Path to the 6–8 week target | Proposed |
+| D-30 | **Workspace abstraction.** Requirements, tasks, checklists, prompts, assignments, test cases, defects, approvals, attachments and releases attach to a `workspace`. A workspace is either a customer `engagement` (belongs to an organization) or an internal `product` (no customer records). The portal can only ever see engagement workspaces of its own organization, and only published rows. | One set of engines for internal and customer development (AMD-FA-001) without letting internal work leak to customers | Proposed |
+| D-31 | **First release is S1, self-hosting:** platform, Product Development and Knowledge Core. Customer lifecycle releases R1–R4 are then built and tracked inside Studio OS. | AMD-FA-001; fits the Monday objective; the customer lifecycle still follows D-01 | Proposed |
+| D-32 | **Backlog is two-level and generated.** Every bulleted, numbered or normative line in the spec and amendments is a requirement with a stable reference; each belongs to exactly one development task. Coverage is checked by the generator. | No requirement silently dropped (AMD-FA-001) | Proposed |
+| D-33 | **Knowledge Core** records are versioned, carry approval status (Approved, Draft, AI-generated) and a sensitivity level; assignments snapshot the exact revisions they used. | AMD-FA-002 traceability; authoritative vs draft is explicit | Proposed |
+| D-34 | **AI is provider-independent and Studio OS owns the records.** Schema includes agents, conversations, messages, action proposals and AI usage from S1; no provider is called until a paid API is approved. A model's reply never completes an engineering task; agents propose, people approve. | AMD-FA-002, AMD-FA-003, without refactoring later | Proposed |
