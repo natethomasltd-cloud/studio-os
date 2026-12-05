@@ -2,6 +2,7 @@ import 'server-only';
 import { cookies } from 'next/headers';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { redirect } from 'next/navigation';
+import { supabaseConfigured, supabaseServer } from './supabase';
 
 export type Session = { userId: string; aal: 'aal1' | 'aal2' };
 
@@ -30,15 +31,19 @@ export async function writeDevSession(session: Session) {
 
 export async function clearSession() {
   (await cookies()).delete(COOKIE);
+  if (supabaseConfigured()) await (await supabaseServer()).auth.signOut();
 }
 
 export async function getSession(): Promise<Session | null> {
+  if (!devAuthEnabled()) {
+    if (!supabaseConfigured()) return null;
+    // getClaims verifies the access token's signature (against the project's keys) before trusting it.
+    const { data, error } = await (await supabaseServer()).auth.getClaims();
+    if (error || !data?.claims?.sub) return null;
+    return { userId: data.claims.sub, aal: data.claims.aal === 'aal2' ? 'aal2' : 'aal1' };
+  }
   const raw = (await cookies()).get(COOKIE)?.value;
   if (!raw) return null;
-  if (!devAuthEnabled()) {
-    // Production sign-in (Supabase Auth with MFA) replaces this branch in task S1-08.
-    return null;
-  }
   const [payload, sig] = raw.split('.');
   if (!payload || !sig) return null;
   const expected = Buffer.from(sign(payload));
@@ -47,6 +52,12 @@ export async function getSession(): Promise<Session | null> {
   const data = JSON.parse(Buffer.from(payload, 'base64url').toString());
   if (Date.now() - data.iat > 12 * 60 * 60 * 1000) return null;
   return { userId: data.userId, aal: data.aal === 'aal2' ? 'aal2' : 'aal1' };
+}
+
+// Staff work happens only in a session that passed a second factor. Development sign-in simulates it.
+export async function requireStaffMfa(s: Session) {
+  if (devAuthEnabled() || s.aal === 'aal2') return;
+  redirect('/sign-in/verify');
 }
 
 export async function requireSession(): Promise<Session> {

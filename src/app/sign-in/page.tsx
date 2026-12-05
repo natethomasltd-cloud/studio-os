@@ -1,7 +1,8 @@
 export const dynamic = 'force-dynamic';
 import { devAuthEnabled } from '@/lib/session';
-import { Button, Notice } from '@/components/ui';
-import { devSignIn } from './actions';
+import { Button, Notice, Field, Input } from '@/components/ui';
+import { supabaseConfigured } from '@/lib/supabase';
+import { devSignIn, passwordSignIn } from './actions';
 
 export const metadata = { title: 'Sign in' };
 
@@ -12,7 +13,8 @@ const users = [
   ['00000000-0000-4000-8000-000000000004', 'Ridgeline owner (customer)', 'Customer view. Sees no internal work.'],
 ] as const;
 
-export default function SignIn() {
+export default async function SignIn({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  const sp = await searchParams;
   return (
     <main className="flex min-h-dvh items-center justify-center p-6">
       <div className="w-full max-w-md">
@@ -33,8 +35,18 @@ export default function SignIn() {
             </label>
             <Button kind="primary" className="w-full">Sign in</Button>
           </form>
+        ) : supabaseConfigured() ? (
+          <form action={passwordSignIn} className="mt-5 space-y-4">
+            {sp.err && <Notice tone="danger">{sp.err}</Notice>}
+            {sp.ok && <Notice tone="ok">{sp.ok}</Notice>}
+            {sp.next && <input type="hidden" name="next" value={sp.next} />}
+            <Field label="Email"><Input name="email" type="email" autoComplete="username" required autoFocus className="h-11 text-base" /></Field>
+            <Field label="Password"><Input name="password" type="password" autoComplete="current-password" required className="h-11 text-base" /></Field>
+            <Button kind="primary" className="h-11 w-full text-base">Sign in</Button>
+            <p className="text-xs text-muted">Studio staff confirm every sign-in with an authenticator app. Accounts are by invitation only.</p>
+          </form>
         ) : (
-          <div className="mt-5"><Notice tone="info">Production sign-in isn&apos;t configured yet. It ships with task S1-08 once the Supabase project exists.</Notice></div>
+          <div className="mt-5"><Notice tone="info">Sign-in isn&apos;t configured on this deployment yet.</Notice></div>
         )}
       </div>
     </main>

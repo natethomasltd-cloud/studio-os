@@ -6,7 +6,18 @@ import type { Session } from './session';
 // as role "authenticated" with the signed-in user's claims, so row-level security applies to everything.
 // There is deliberately no exported raw query function: a privileged path can't be reached by accident.
 const globalForPool = globalThis as unknown as { __sosPool?: pg.Pool };
-const pool = globalForPool.__sosPool ?? new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 10 });
+// Hosted databases are reached over TLS with the provider's CA verified (DATABASE_CA_CERT, PEM; public, not a
+// secret). Local Postgres has no TLS. There is no "skip verification" mode.
+function ssl(): pg.PoolConfig['ssl'] {
+  const ca = process.env.DATABASE_CA_CERT?.replace(/\\n/g, '\n').trim();
+  return ca ? { ca, rejectUnauthorized: true } : undefined;
+}
+const pool = globalForPool.__sosPool ?? new pg.Pool({
+  connectionString: process.env.DATABASE_URL?.replace(/[?&]sslmode=[^&]*/, ''),
+  ssl: ssl(),
+  max: process.env.VERCEL ? 3 : 10,       // serverless instances each hold a small pool behind Supabase's pooler
+  idleTimeoutMillis: 10_000,
+});
 if (process.env.NODE_ENV !== 'production') globalForPool.__sosPool = pool;
 // An idle connection dropped by the server (restart, failover, idle timeout) must not take the process down.
 // The pool discards the client; the next query opens a fresh one.

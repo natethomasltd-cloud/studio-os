@@ -1,5 +1,13 @@
 name: CI
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      founder_email:
+        description: Email of the Supabase Auth user to provision as founder (optional)
+        required: false
+concurrency: { group: deploy-db-${{ github.ref }}, cancel-in-progress: false }
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -23,3 +31,27 @@ jobs:
       - run: npm run test:db
       - run: npm run typecheck
       - run: npm run build
+
+  # Applies migrations to the hosted development database and verifies isolation there.
+  # Runs only on main, only after every test above passed, and only once the secrets exist.
+  deploy-db:
+    needs: check
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    environment: development
+    env:
+      DATABASE_URL: ${{ secrets.SUPABASE_DB_URL }}
+      DATABASE_CA_CERT: ${{ secrets.SUPABASE_CA_CERT }}
+      FOUNDER_EMAIL: ${{ inputs.founder_email }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Apply migrations, import backlog, verify policies
+        run: |
+          if [ -z "$DATABASE_URL" ] || [ -z "$DATABASE_CA_CERT" ]; then
+            echo "::notice::SUPABASE_DB_URL / SUPABASE_CA_CERT not set yet; skipping database deploy."
+            exit 0
+          fi
+          node scripts/deploy-db.mjs
