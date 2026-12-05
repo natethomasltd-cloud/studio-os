@@ -1,0 +1,52 @@
+import 'server-only';
+import pg from 'pg';
+import type { Session } from './session';
+
+// The pool is private to this module. The only way to query is withUser(), which runs every statement
+// as role "authenticated" with the signed-in user's claims, so row-level security applies to everything.
+// There is deliberately no exported raw query function: a privileged path can't be reached by accident.
+const globalForPool = globalThis as unknown as { __sosPool?: pg.Pool };
+const pool = globalForPool.__sosPool ?? new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 10 });
+if (process.env.NODE_ENV !== 'production') globalForPool.__sosPool = pool;
+
+export type Query = <T = Record<string, unknown>>(sql: string, params?: unknown[]) => Promise<T[]>;
+
+export class DbError extends Error {
+  constructor(message: string, public code?: string) { super(message); }
+}
+
+// Turns database rule violations into plain sentences the UI can show.
+function plain(e: unknown): DbError {
+  const err = e as { message?: string; code?: string };
+  const msg = err.message ?? 'Something went wrong';
+  if (err.code === '42501' && /row-level security/.test(msg)) return new DbError('You don’t have permission to do that.', err.code);
+  if (err.code === '23505') return new DbError('That already exists.', err.code);
+  if (err.code === '23503') return new DbError('That refers to something that doesn’t exist or isn’t yours.', err.code);
+  return new DbError(msg, err.code);
+}
+
+export async function withUser<T>(session: Session, fn: (q: Query) => Promise<T>): Promise<T> {
+  const client = await pool.connect();
+  try {
+    await client.query('begin');
+    await client.query('set local role authenticated');
+    await client.query(`select set_config('request.jwt.claims', $1, true)`, [
+      JSON.stringify({ sub: session.userId, role: 'authenticated', aal: session.aal }),
+    ]);
+    // One connection per transaction runs one statement at a time; queue calls so Promise.all is safe.
+    let chain: Promise<unknown> = Promise.resolve();
+    const q: Query = (sql, params = []) => {
+      const run = chain.then(() => client.query(sql, params));
+      chain = run.catch(() => {});
+      return run.then((r) => r.rows);
+    };
+    const result = await fn(q);
+    await client.query('commit');
+    return result;
+  } catch (e) {
+    await client.query('rollback').catch(() => {});
+    throw plain(e);
+  } finally {
+    client.release();
+  }
+}

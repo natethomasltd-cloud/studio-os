@@ -58,6 +58,10 @@ from _ws w on conflict do nothing;`);
   for (const t of plan.tasks) for (const d of t.deps) {
     out.push(`insert into task_dependencies (workspace_id, task_id, depends_on_id) select a.workspace_id, a.id, b.id from tasks a join tasks b on b.workspace_id = a.workspace_id where a.workspace_id = (select id from _ws) and a.ref = ${q(t.ref)} and b.ref = ${q(d)} on conflict do nothing;`);
   }
+  // Agent-reported evidence from the build session: unverified until a person checks it.
+  for (const t of plan.tasks) for (const e of t.evidence ?? []) {
+    out.push(`insert into evidence (workspace_id, task_id, kind, summary, submitted_via) select workspace_id, id, 'test_run', ${q('Claude (build session): ' + e)}, 'agent_manual' from tasks where workspace_id = (select id from _ws) and ref = ${q(t.ref)};`);
+  }
   out.push(`insert into task_code_refs (workspace_id, task_id, kind, value, url) select workspace_id, id, 'repository', 'natethomasltd-cloud/studio-os', 'https://github.com/natethomasltd-cloud/studio-os' from tasks where workspace_id = (select id from _ws) and ref like 'S1-%';`);
 
   // Agents and templates
