@@ -10,7 +10,7 @@
     },
     {
       "file": "backlog/s1-plan.json",
-      "sha1": "bdaa2842dacd10e4144b8da01a4f44bd297ca506"
+      "sha1": "45644c28f3ef23a612af0edd1761a20f23f22bbf"
     },
     {
       "file": "backlog/r1-plan.json",
@@ -21390,10 +21390,12 @@
       ],
       "estimateEngineeringMinutes": 300,
       "estimateFounderMinutes": 20,
-      "status": "backlog",
+      "status": "in_development",
       "blocked": null,
       "securityCritical": true,
-      "evidence": [],
+      "evidence": [
+        "Supabase Auth email/password with required TOTP for staff, /sign-in/verify, /account/security enrollment, /auth/confirm for invite and recovery links (commit b941d78). Not yet exercised against the hosted project."
+      ],
       "priority": 1,
       "epic": "EP-008"
     },
@@ -21838,10 +21840,12 @@
       "deps": [],
       "estimateEngineeringMinutes": 60,
       "estimateFounderMinutes": 45,
-      "status": "blocked",
-      "blocked": "Needs the founder to create free Supabase and Vercel accounts",
+      "status": "in_development",
+      "blocked": null,
       "securityCritical": true,
-      "evidence": [],
+      "evidence": [
+        "Founder created Supabase project studio-os-dev (free, East US Ohio) and Vercel project studio-os (free) connected to GitHub main on 2026-12-04. scripts/deploy-db.mjs and the CI deploy-db job apply migrations and verify isolation once secrets are set."
+      ],
       "priority": 1,
       "epic": "EP-005"
     },

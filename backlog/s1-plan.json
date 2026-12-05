@@ -165,7 +165,7 @@
       "title": "Sign-in, invitations, staff MFA and step-up verification",
       "eng": 300,
       "founder": 20,
-      "status": "backlog",
+      "status": "in_development",
       "deps": [
         "S1-06",
         "S1-17"
@@ -177,7 +177,10 @@
         "Founder acceptance requires an MFA-verified session."
       ],
       "sources": "SPEC-3, AMD-FD-001",
-      "covers": []
+      "covers": [],
+      "evidence": [
+        "Supabase Auth email/password with required TOTP for staff, /sign-in/verify, /account/security enrollment, /auth/confirm for invite and recovery links (commit b941d78). Not yet exercised against the hosted project."
+      ]
     },
     {
       "ref": "S1-09",
@@ -384,8 +387,7 @@
       "title": "Free-tier Supabase and Vercel setup with separated environments",
       "eng": 60,
       "founder": 45,
-      "status": "blocked",
-      "blocked": "Needs the founder to create free Supabase and Vercel accounts",
+      "status": "in_development",
       "deps": [],
       "security": true,
       "acceptance": [
@@ -395,7 +397,10 @@
         "No paid plan."
       ],
       "sources": "AMD-OW-004, AMD-OW-006, D-21",
-      "covers": []
+      "covers": [],
+      "evidence": [
+        "Founder created Supabase project studio-os-dev (free, East US Ohio) and Vercel project studio-os (free) connected to GitHub main on 2026-12-04. scripts/deploy-db.mjs and the CI deploy-db job apply migrations and verify isolation once secrets are set."
+      ]
     },
     {
       "ref": "S1-18",
