@@ -12,80 +12,76 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => readFileSync(join(root, p), 'utf8');
 const q = v => (v === null || v === undefined ? 'null' : `'${String(v).replace(/'/g, "''")}'`);
 const backlog = JSON.parse(read('backlog/backlog.json'));
-const plan = JSON.parse(read('backlog/s1-plan.json'));
 
-const statusOf = { Backlog: 'backlog', Ready: 'ready' };
 
 function productSql() {
   const out = [];
-  out.push(`-- Studio OS product workspace, backlog, S1 plan, agents, templates and knowledge. Generated; do not edit.`);
+  out.push(`-- Studio OS product workspace: requirements, epics, tasks, criteria, agents, templates and knowledge. Generated; do not edit.`);
   out.push(`insert into workspaces (kind, key, name, description) values ('product', 'SOS', 'Studio OS', 'The studio operating system. Its own first internal product.') on conflict (key) do nothing;`);
   out.push(`create temporary table _ws as select id from workspaces where key = 'SOS';`);
 
-  // Releases
-  const releases = [
-    ['0.1.0', 'S1 Self-hosting', 'S1'], ['0.2.0', 'R1 Win', 'R1'], ['0.3.0', 'R2 Sell', 'R2'],
-    ['0.4.0', 'R3 Build', 'R3'], ['1.0.0', 'R4 Keep: first operational release', 'R4'], ['later', 'Later', 'LATER'],
-  ];
-  for (const [v, name] of releases) {
-    out.push(`insert into releases (workspace_id, version, name) select id, ${q(v)}, ${q(name)} from _ws on conflict do nothing;`);
+  for (const k of ['S1', 'R1', 'R2', 'R3', 'R4', 'LATER']) {
+    const r = backlog.releases[k];
+    out.push(`insert into releases (workspace_id, version, name) select id, ${q(r.version)}, ${q(k === 'R4' ? 'R4 Keep: first operational release' : r.name)} from _ws on conflict do nothing;`);
   }
-  const relVersion = { S1: '0.1.0', R1: '0.2.0', R2: '0.3.0', R3: '0.4.0', R4: '1.0.0', LATER: 'later' };
+  const rel = (k) => `(select r.id from releases r where r.workspace_id = (select id from _ws) and r.version = ${q(backlog.releases[k].version)})`;
 
-  // Requirements
   for (const r of backlog.requirements) {
-    out.push(`insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, ${q(r.ref)}, ${q(r.text)}, ${q(r.source)}, ${r.line}, ${q(r.section)}, ${q(r.group)}, ${q(r.kind)}, ${r.securityCritical} from _ws on conflict do nothing;`);
+    out.push(`insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical, requirement_type) select id, ${q(r.ref)}, ${q(r.text)}, ${q(r.source)}, ${r.line}, ${q(r.section)}, ${q(r.group)}, ${q(r.kind)}, ${r.securityCritical}, ${q(r.type)} from _ws on conflict do nothing;`);
   }
-
-  // Spec-derived backlog tasks
+  for (const e of backlog.epics) {
+    out.push(`insert into epics (workspace_id, ref, title, module, source_section, target_release_id) select id, ${q(e.ref)}, ${q(e.title)}, ${q(e.module)}, ${q(e.section)}, ${rel(e.release)} from _ws on conflict do nothing;`);
+  }
   for (const t of backlog.tasks) {
-    const rel = relVersion[t.release];
-    out.push(`insert into tasks (workspace_id, ref, module, title, source_section, priority, status, security_critical, source_key, target_release_id, description)
-select w.id, ${q(t.id)}, ${q(t.module)}, ${q(t.title)}, ${q(t.sourceSection)}, ${t.priority}, ${q(statusOf[t.status] ?? 'backlog')}, ${t.securityCritical}, ${q(t.key)},
-  ${rel ? `(select r.id from releases r where r.workspace_id = w.id and r.version = ${q(rel)})` : 'null'},
-  ${q(t.release === 'PRINCIPLE' ? 'Standing principle from the specification. It applies to every task; it is never "done".' : `Covers ${t.requirementRefs.length} requirement(s) from ${t.sourceSection}.`)}
+    const exec = t.type === 'executable';
+    const desc = t.description ?? (exec ? null : `Drafted from ${t.requirementRefs.length} requirement${t.requirementRefs.length > 1 ? 's' : ''} in the spec. Refine into one or more executable tasks (scope, acceptance criteria, estimate) before work starts.`);
+    out.push(`insert into tasks (workspace_id, ref, module, title, description, source_section, priority, business_impact, status, blocked_reason, est_engineering_minutes, est_founder_minutes, security_critical, needs_refinement, target_release_id, epic_id, source_key, acceptance_criteria)
+select w.id, ${q(t.id)}, ${q(t.module)}, ${q(t.title)}, ${q(desc)}, ${q(t.epicSection)}, ${t.priority}, ${exec ? 5 : 3}, ${q(t.status)}, ${q(t.blocked)}, ${t.estimateEngineeringMinutes ?? 'null'}, ${t.estimateFounderMinutes ?? 'null'}, ${t.securityCritical}, ${!exec}, ${rel(t.release)},
+  (select id from epics where workspace_id = w.id and ref = ${q(t.epic)}), ${q(t.key ?? null)}, ${q(t.acceptance.length ? t.acceptance.join('\n') : null)}
 from _ws w on conflict do nothing;`);
-    out.push(`insert into task_requirements (workspace_id, task_id, requirement_id) select t.workspace_id, t.id, r.id from tasks t join requirements r on r.workspace_id = t.workspace_id where t.workspace_id = (select id from _ws) and t.ref = ${q(t.id)} and r.ref = any (array[${t.requirementRefs.map(q).join(',')}]) on conflict do nothing;`);
+    if (t.requirementRefs.length) {
+      out.push(`insert into task_requirements (workspace_id, task_id, requirement_id) select t.workspace_id, t.id, r.id from tasks t join requirements r on r.workspace_id = t.workspace_id where t.workspace_id = (select id from _ws) and t.ref = ${q(t.id)} and r.ref = any (array[${t.requirementRefs.map(q).join(',')}]) on conflict do nothing;`);
+    }
+    t.acceptance.forEach((a, i) => {
+      out.push(`insert into acceptance_criteria (workspace_id, task_id, position, statement) select workspace_id, id, ${i + 1}, ${q(a)} from tasks where workspace_id = (select id from _ws) and ref = ${q(t.id)} on conflict do nothing;`);
+    });
+    for (const e of t.evidence) {
+      out.push(`insert into evidence (workspace_id, task_id, kind, summary, submitted_via) select workspace_id, id, 'test_run', ${q('Claude (build session): ' + e)}, 'agent_manual' from tasks where workspace_id = (select id from _ws) and ref = ${q(t.id)};`);
+    }
   }
+  for (const t of backlog.tasks) for (const d of t.deps) {
+    out.push(`insert into task_dependencies (workspace_id, task_id, depends_on_id) select a.workspace_id, a.id, b.id from tasks a join tasks b on b.workspace_id = a.workspace_id where a.workspace_id = (select id from _ws) and a.ref = ${q(t.id)} and b.ref = ${q(d)} on conflict do nothing;`);
+  }
+  out.push(`insert into task_code_refs (workspace_id, task_id, kind, value, url) select workspace_id, id, 'repository', 'natethomasltd-cloud/studio-os', 'https://github.com/natethomasltd-cloud/studio-os' from tasks where workspace_id = (select id from _ws) and not needs_refinement and ref ~ '^(S1|R1)-';`);
 
-  // Curated S1 build tasks with estimates and dependencies
-  for (const t of plan.tasks) {
-    out.push(`insert into tasks (workspace_id, ref, module, title, source_section, priority, business_impact, status, blocked_reason, est_engineering_minutes, est_founder_minutes, acceptance_criteria, security_critical, target_release_id, description)
-select w.id, ${q(t.ref)}, ${q(t.module)}, ${q(t.title)}, ${q(t.sources)}, 1, 5, ${q(t.status)}, ${q(t.blocked ?? null)}, ${t.eng}, ${t.founder}, ${q(t.acceptance)}, ${t.security},
-  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), ${q(t.description ?? `Part of S1, the self-hosting release: ${t.title.charAt(0).toLowerCase() + t.title.slice(1)}. Built from ${t.sources}.`)}
-from _ws w on conflict do nothing;`);
-  }
-  for (const t of plan.tasks) for (const d of t.deps) {
-    out.push(`insert into task_dependencies (workspace_id, task_id, depends_on_id) select a.workspace_id, a.id, b.id from tasks a join tasks b on b.workspace_id = a.workspace_id where a.workspace_id = (select id from _ws) and a.ref = ${q(t.ref)} and b.ref = ${q(d)} on conflict do nothing;`);
-  }
-  // Agent-reported evidence from the build session: unverified until a person checks it.
-  for (const t of plan.tasks) for (const e of t.evidence ?? []) {
-    out.push(`insert into evidence (workspace_id, task_id, kind, summary, submitted_via) select workspace_id, id, 'test_run', ${q('Claude (build session): ' + e)}, 'agent_manual' from tasks where workspace_id = (select id from _ws) and ref = ${q(t.ref)};`);
-  }
-  out.push(`insert into task_code_refs (workspace_id, task_id, kind, value, url) select workspace_id, id, 'repository', 'natethomasltd-cloud/studio-os', 'https://github.com/natethomasltd-cloud/studio-os' from tasks where workspace_id = (select id from _ws) and ref like 'S1-%';`);
-
-  // Agents and templates
   const agents = [
     ['OVERWATCH', 'overwatch_chatgpt', 'ChatGPT-based chief of staff: strategic review, requirements refinement and prompt preparation.'],
     ['Claude Code', 'claude_code', 'Architecture and implementation.'],
     ['Codex', 'codex', 'Engineering, independent review, testing and verification.'],
   ];
-  for (const [name, kind, desc] of agents) {
-    out.push(`insert into ai_agents (name, recipient_kind, description) values (${q(name)}, ${q(kind)}, ${q(desc)}) on conflict (name) do nothing;`);
-  }
+  for (const [name, kind, desc] of agents) out.push(`insert into ai_agents (name, recipient_kind, description) values (${q(name)}, ${q(kind)}, ${q(desc)}) on conflict (name) do nothing;`);
   for (const kind of ['claude_code', 'codex', 'overwatch_chatgpt', 'custom']) {
     out.push(`insert into prompt_templates (recipient_kind, name, purpose, body) values (${q(kind)}, 'Default assignment', 'Development assignment generated from a task', ${q(read(`prompts/templates/${kind}.md`))}) on conflict do nothing;`);
   }
 
-  // Knowledge records imported from the repository docs, approved as imported founder documents.
+  // Governing standards: every standard line, compiled into one approved record that assignments include by default.
+  const bySection = new Map();
+  for (const r of backlog.requirements.filter(r => r.type === 'standard')) {
+    const key = `${r.section} ${r.sectionTitle}`;
+    if (!bySection.has(key)) bySection.set(key, []);
+    bySection.get(key).push(r);
+  }
+  let body = `# Governing standards\n\nEvery standard in the master specification and amendments, compiled automatically. These govern all work; they are never tasks. Each line keeps its source reference.\n`;
+  for (const [sec, rs] of bySection) body += `\n## ${sec}\n\n` + rs.map(r => `- ${r.text} (\`${r.ref}\`)`).join('\n') + '\n';
   const docs = [
-    ['Master specification', 'product_spec', 'docs/MASTER_SPECIFICATION.md', 'confidential'],
-    ['Approved amendments', 'product_spec', 'docs/AMENDMENTS.md', 'confidential'],
-    ['Decision log', 'decision', 'docs/DECISIONS.md', 'confidential'],
+    ['Governing standards', 'architecture_standard', 'Generated from docs/MASTER_SPECIFICATION.md and docs/AMENDMENTS.md', 'internal', body],
+    ['Master specification', 'product_spec', 'docs/MASTER_SPECIFICATION.md', 'confidential', read('docs/MASTER_SPECIFICATION.md')],
+    ['Approved amendments', 'product_spec', 'docs/AMENDMENTS.md', 'confidential', read('docs/AMENDMENTS.md')],
+    ['Decision log', 'decision', 'docs/DECISIONS.md', 'confidential', read('docs/DECISIONS.md')],
   ];
-  for (const [title, cat, path, sens] of docs) {
-    out.push(`with rec as (insert into knowledge_records (workspace_id, category, title, source, sensitivity) select id, ${q(cat)}, ${q(title)}, ${q(path)}, ${q(sens)} from _ws returning id)
-insert into knowledge_revisions (record_id, body, origin, status) select id, ${q(read(path))}, 'imported', 'approved' from rec;`);
+  for (const [title, cat, src, sens, text] of docs) {
+    out.push(`with rec as (insert into knowledge_records (workspace_id, category, title, source, sensitivity) select id, ${q(cat)}, ${q(title)}, ${q(src)}, ${q(sens)} from _ws returning id)
+insert into knowledge_revisions (record_id, body, origin, status) select id, ${q(text)}, 'imported', 'approved' from rec;`);
   }
   out.push(`drop table _ws;`);
   return out.join('\n') + '\n';

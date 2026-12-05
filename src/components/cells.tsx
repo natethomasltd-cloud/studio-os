@@ -11,8 +11,10 @@ export type Span = { md?: 1 | 2 | 3 | 4 | 5 | 6; xl?: 2 | 3 | 4 | 5 | 6 | 7 | 8 
 const MD: Record<number, string> = { 1: 'md:col-span-1', 2: 'md:col-span-2', 3: 'md:col-span-3', 4: 'md:col-span-4', 5: 'md:col-span-5', 6: 'md:col-span-6' };
 const XL: Record<number, string> = { 2: 'xl:col-span-2', 3: 'xl:col-span-3', 4: 'xl:col-span-4', 5: 'xl:col-span-5', 6: 'xl:col-span-6', 7: 'xl:col-span-7', 8: 'xl:col-span-8', 9: 'xl:col-span-9', 10: 'xl:col-span-10', 12: 'xl:col-span-12' };
 
-export function Bento({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cx('grid grid-cols-1 gap-3 md:grid-cols-6 xl:grid-cols-12', className)}>{children}</div>;
+// Cells size to their content by default (items-start), so a short cell never stretches into empty space.
+// Pass `stretch` where a row of cells should share one height on purpose.
+export function Bento({ children, className, stretch }: { children: ReactNode; className?: string; stretch?: boolean }) {
+  return <div className={cx('grid grid-cols-1 gap-3 md:grid-cols-6 xl:grid-cols-12 xl:grid-flow-row-dense', stretch ? 'items-stretch' : 'items-start', className)}>{children}</div>;
 }
 
 export function Cell({ span = {}, icon: Icon, title, eyebrow, href, action, children, className, tone, padded = true, id }: {

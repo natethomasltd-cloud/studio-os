@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Target, Gauge, ListChecks, Timer, BadgeCheck, GitBranch, Rocket, FileSearch, Bot, Code2, BookOpen, History, Pencil, ArrowRight, Plus, ExternalLink } from 'lucide-react';
+import { Target, Gauge, ListChecks, Timer, BadgeCheck, GitBranch, Rocket, FileSearch, Bot, Code2, BookOpen, History, Pencil, ArrowRight, Plus, ExternalLink, Bug, PencilRuler, Scale } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { studioCtx, studioQuery } from '@/lib/ctx';
 import { getWorkspace, getTask, taskFacets } from '@/lib/data';
 import { Bento, Cell, Pill, Dot, Gate, Impact, TimeSplit, DependencyFlow, SecurityFlag, STATUS_COLOR } from '@/components/cells';
 import { Button, ButtonLink, Field, Input, Textarea, Select, STATUS_LABEL, cx } from '@/components/ui';
 import { Flash } from '@/components/flash';
-import { updateTask, setStatus, acceptTask, addDependency, removeDependency, addEvidence, verifyEvidence, addCodeRef, confirmEstimate } from '../../../../actions';
+import { updateTask, setStatus, acceptTask, addDependency, removeDependency, addEvidence, verifyEvidence, addCodeRef, confirmEstimate, addCriterion, decideCriterion, refineTask, reportDefect, updateDefect } from '../../../../actions';
 
 type Props = { params: Promise<{ key: string; ref: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
@@ -16,12 +16,7 @@ const EVIDENCE_KINDS = [['test_run', 'Test run'], ['screenshot', 'Screenshot'], 
 
 export async function generateMetadata({ params }: Props) { const { ref } = await params; return { title: ref }; }
 
-// Turns free-text acceptance criteria into separate checkable statements.
-function criteria(text: string | null) {
-  if (!text) return [];
-  const lines = text.split(/\n+/).map(l => l.replace(/^[-*\d.)\s]+/, '').trim()).filter(Boolean);
-  return lines.length > 1 ? lines : text.split(/(?<=\.)\s+(?=[A-Z])/).map(s => s.trim()).filter(Boolean);
-}
+const SEVERITY_TONE: Record<string, 'danger' | 'warn' | undefined> = { critical: 'danger', high: 'danger', medium: 'warn' };
 
 function Edit({ label = 'Edit', children }: { label?: string; children: ReactNode }) {
   return (
@@ -42,7 +37,7 @@ export default async function TaskWorkspace({ params, searchParams }: Props) {
     return detail ? { ws, ...detail, facets } : null;
   });
   if (!data) notFound();
-  const { task: t, requirements, dependsOn, dependents, evidence, codeRefs, assignments, approvals, facets } = data;
+  const { task: t, requirements, dependsOn, dependents, evidence, codeRefs, assignments, approvals, criteria: crit, defects, standards, facets } = data;
   const base = `/studio/products/${key}`;
   const here = `${base}/tasks/${ref}`;
   const H = () => <><input type="hidden" name="ws" value={key} /><input type="hidden" name="ref" value={ref} /><input type="hidden" name="back" value={here} /></>;
@@ -50,7 +45,10 @@ export default async function TaskWorkspace({ params, searchParams }: Props) {
   const done = ['accepted', 'released'].includes(t.status);
   const isFounder = me.role === 'founder';
   const stepIdx = FLOW.indexOf(t.status as (typeof FLOW)[number]);
-  const crit = criteria(t.acceptance_criteria);
+  const metCount = crit.filter(c => c.status === 'met').length;
+  const allMet = metCount === crit.length;
+  const verifiedEvidence = evidence.filter(e => e.verified_at);
+  const openDefects = defects.filter(d => ['open', 'fixing'].includes(d.status));
   const provisional = (t as unknown as { estimate_provisional: boolean }).estimate_provisional;
   const latest = assignments[0];
   const release = facets.releases.find(r => r.id === t.target_release_id);
@@ -66,7 +64,9 @@ export default async function TaskWorkspace({ params, searchParams }: Props) {
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <Pill tone={t.status === 'blocked' ? 'danger' : done ? 'ok' : ['review', 'testing'].includes(t.status) ? 'warn' : 'accent'}>{STATUS_LABEL[t.status]}</Pill>
           <Pill>P{t.priority}</Pill>
+          {t.needs_refinement && <Pill tone="warn">Draft · needs refinement</Pill>}
           {t.module && <Pill>{t.module}</Pill>}
+          {t.epic_ref && <Link href={`${base}?view=list&epic=${t.epic_ref}`}><Pill>{t.epic_ref} {t.epic_title}</Pill></Link>}
           {release && <Pill>{release.version === 'later' ? 'Later' : `${release.version} ${release.name}`}</Pill>}
           {t.security_critical && <SecurityFlag />}
           {t.open_dependencies > 0 && <Pill tone="warn">Waiting on {t.open_dependencies}</Pill>}
@@ -76,6 +76,18 @@ export default async function TaskWorkspace({ params, searchParams }: Props) {
 
       <div className="px-3 lg:px-6">
         <Bento>
+          {t.needs_refinement && (
+            <Cell span={{ md: 6, xl: 12 }} icon={PencilRuler} title="Draft from the spec" tone="accent">
+              <div className="flex flex-wrap items-center gap-4">
+                <p className="min-w-0 flex-1 text-[13px] leading-relaxed text-muted">This task was generated so {requirements.length} requirement{requirements.length === 1 ? '' : 's'} stay traced. It can&apos;t be started or recommended until it has acceptance criteria and a confirmed estimate. Split it if it&apos;s more than one job.</p>
+                <Gate items={[
+                  { label: 'Acceptance criteria', met: crit.length > 0 },
+                  { label: 'Confirmed estimate', met: t.est_founder_minutes != null && !provisional },
+                ]} />
+                <form action={refineTask}><H /><Button kind="primary" disabled={!crit.length || t.est_founder_minutes == null || provisional}>Mark refined</Button></form>
+              </div>
+            </Cell>
+          )}
           <Cell span={{ md: 6, xl: 8 }} icon={Target} title="Objective" action={<Edit>
             <form action={updateTask} className="grid gap-3"><H />
               <Field label="Title"><Input name="title" defaultValue={t.title} required maxLength={200} /></Field>
@@ -100,7 +112,7 @@ export default async function TaskWorkspace({ params, searchParams }: Props) {
               <Field label="Priority"><Select name="priority" defaultValue={String(t.priority)}><option value="1">P1</option><option value="2">P2</option><option value="3">P3</option></Select></Field>
               <Field label="Business impact"><Select name="business_impact" defaultValue={String(t.business_impact)}>{[1, 2, 3, 4, 5].map(n => <option key={n}>{n}</option>)}</Select></Field>
               <Field label="Module"><Input name="module" defaultValue={t.module ?? ''} /></Field>
-              <Field label="Release"><Select name="target_release_id" defaultValue={t.target_release_id ?? ''}><option value="">Standing principle</option>{facets.releases.map(r => <option key={r.id} value={r.id}>{r.version === 'later' ? 'Later' : r.version}</option>)}</Select></Field>
+              <Field label="Release"><Select name="target_release_id" defaultValue={t.target_release_id ?? ''}><option value="">No release</option>{facets.releases.map(r => <option key={r.id} value={r.id}>{r.version === 'later' ? 'Later' : r.version}</option>)}</Select></Field>
               <input type="hidden" name="security_present" value="1" />
               <label className="col-span-2 flex items-center gap-2 text-[13px]"><input type="checkbox" name="security_critical" defaultChecked={t.security_critical} className="accent-[var(--accent)]" /> Security-critical</label>
               <div className="col-span-2"><Button kind="primary">Save</Button></div>
@@ -129,19 +141,31 @@ export default async function TaskWorkspace({ params, searchParams }: Props) {
             {t.status === 'blocked' && t.blocked_reason && <p className="mt-2 text-xs text-danger">Blocked: {t.blocked_reason}</p>}
           </Cell>
 
-          <Cell span={{ md: 6, xl: 5 }} icon={ListChecks} title={`Acceptance criteria · ${crit.length}`} action={<Edit>
-            <form action={updateTask} className="grid gap-3"><H />
-              <Field label="One criterion per line" hint="Each should be something a person can check."><Textarea name="acceptance_criteria" rows={6} defaultValue={crit.join('\n')} /></Field>
-              <div><Button kind="primary">Save</Button></div>
+          <Cell span={{ md: 6, xl: 5 }} icon={ListChecks} title={`Acceptance criteria · ${metCount} of ${crit.length} met`} action={<Edit label="Add">
+            <form action={addCriterion} className="grid gap-3"><H />
+              <Field label="New criterion" hint="Something a person can check against evidence."><Textarea name="statement" rows={2} required /></Field>
+              <div><Button kind="primary">Add criterion</Button></div>
             </form></Edit>}>
             {crit.length === 0 ? <p className="text-sm text-muted">No acceptance criteria yet. Add them before anyone builds this.</p> : (
-              <ol className="space-y-2">{crit.map((c, i) => (
-                <li key={i} className="flex gap-3 text-[13px] leading-snug">
-                  <span className={cx('mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10.5px] font-semibold tabular', done ? 'bg-ok text-accent-fg' : 'border border-line-strong text-muted')}>{done ? '✓' : i + 1}</span>
-                  <span className={done ? 'text-muted' : 'text-ink'}>{c}</span>
+              <ol className="space-y-2.5">{crit.map(c => (
+                <li key={c.id} className="flex gap-3 text-[13px] leading-snug">
+                  <span className={cx('mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10.5px] font-semibold tabular',
+                    c.status === 'met' ? 'bg-ok text-accent-fg' : c.status === 'not_met' ? 'bg-danger text-accent-fg' : 'border border-line-strong text-muted')}>{c.status === 'met' ? '✓' : c.status === 'not_met' ? '✕' : c.position}</span>
+                  <div className="min-w-0 flex-1">
+                    <span className={c.status === 'met' ? 'text-muted' : 'text-ink'}>{c.statement}</span>
+                    {c.status !== 'open' && <span className="block text-[11px] text-faint">{c.status === 'met' ? 'Met' : 'Not met'} · {c.decider ?? 'staff'}</span>}
+                    {!done && c.status !== 'met' && (verifiedEvidence.length > 0 ? (
+                      <form action={decideCriterion} className="mt-1.5 flex flex-wrap gap-1.5"><H /><input type="hidden" name="id" value={c.id} />
+                        <Select name="evidence_id" aria-label={`Evidence for criterion ${c.position}`} className="h-8 min-w-0 flex-1 text-xs">
+                          {verifiedEvidence.map(e => <option key={e.id} value={e.id}>{e.kind.replace('_', ' ')}: {e.summary.slice(0, 60)}</option>)}
+                        </Select>
+                        <Button name="status" value="met" className="h-8 text-xs">Met</Button>
+                        <Button name="status" value="not_met" className="h-8 text-xs">Not met</Button>
+                      </form>
+                    ) : <span className="block text-[11px] text-faint">Verify evidence below to check this off.</span>)}
+                  </div>
                 </li>))}</ol>
             )}
-            <p className="mt-3 text-[11px] text-faint">{done ? 'Accepted with verified evidence.' : 'Checked off together when you accept the task with verified evidence.'}</p>
           </Cell>
 
           <Cell span={{ md: 3, xl: 3 }} icon={Timer} title="Time" action={<Edit>
@@ -160,11 +184,12 @@ export default async function TaskWorkspace({ params, searchParams }: Props) {
           <Cell span={{ md: 3, xl: 4 }} icon={BadgeCheck} title="Founder acceptance" tone={done ? undefined : verified > 0 && isFounder ? 'accent' : undefined}>
             <Gate items={[
               { label: 'At least one piece of verified evidence', met: verified > 0, hint: evidence.length ? `${evidence.length - verified} waiting for verification below` : 'Add and verify evidence below' },
+              { label: 'Every acceptance criterion met', met: allMet || done, hint: `${crit.length - metCount} still open` },
               { label: 'Accepted by the founder', met: done, hint: isFounder ? undefined : 'Only the founder can accept' },
               { label: 'MFA-verified session', met: session.aal === 'aal2' || done, hint: 'Sign in again with MFA' },
             ]} />
             {done ? <p className="mt-3 text-[13px] text-ok">{STATUS_LABEL[t.status]}.</p>
-              : isFounder && verified > 0 && session.aal === 'aal2' ? (
+              : isFounder && verified > 0 && allMet && session.aal === 'aal2' ? (
                 <form action={acceptTask} className="mt-3 flex gap-2"><H />
                   <Input name="note" placeholder="Note (optional)" aria-label="Acceptance note" className="flex-1" />
                   <Button kind="primary">Accept</Button>
@@ -190,7 +215,7 @@ export default async function TaskWorkspace({ params, searchParams }: Props) {
                 <div className="font-display text-lg font-semibold">{release.version === 'later' ? 'Later' : `${release.version} ${release.name}`}</div>
                 <div className="mt-1 text-[13px] text-muted">{release.status === 'released' ? 'Released' : 'Not released yet'}. Ships only after you verify the deployment yourself.</div>
               </>
-            ) : <p className="text-[13px] text-muted">A standing principle: it applies to every task and is never &ldquo;done&rdquo;.</p>}
+            ) : <p className="text-[13px] text-muted">Not scheduled into a release yet.</p>}
           </Cell>
 
           <Cell span={{ md: 6, xl: 8 }} icon={FileSearch} title={`Evidence and verification · ${verified} of ${evidence.length} verified`} action={<Edit label="Add evidence">
@@ -244,7 +269,7 @@ export default async function TaskWorkspace({ params, searchParams }: Props) {
           </div>
 
           <Cell span={{ md: 6, xl: 8 }} icon={BookOpen} title={`Source requirements · ${requirements.length}`}>
-            {requirements.length === 0 ? <p className="text-[13px] text-muted">Build-plan task. It traces to sections rather than single lines: {t.source_section ?? '—'}.</p> : (
+            {requirements.length === 0 ? <p className="text-[13px] text-muted">Not linked to a spec line. Tasks added by hand should claim the requirements they deliver.</p> : (
               <details>
                 <summary className="cursor-pointer text-[13px] text-muted hover:text-ink">Show {requirements.length} requirement{requirements.length > 1 ? 's' : ''} from {t.source_section}</summary>
                 <ul className="mt-3 space-y-1.5">{requirements.map(r => (
@@ -252,6 +277,38 @@ export default async function TaskWorkspace({ params, searchParams }: Props) {
                     <span className="shrink-0 text-[11px] text-faint">{r.source_doc.replace('docs/', '')}:{r.source_line}</span></li>))}</ul>
               </details>
             )}
+          </Cell>
+
+          <Cell span={{ md: 6, xl: 8 }} icon={Bug} title={`Defects · ${openDefects.length} open`} action={<Edit label="Report defect">
+            <form action={reportDefect} className="grid gap-2 md:grid-cols-[1fr_140px]"><H />
+              <Input name="title" placeholder="What's wrong, in one line" required aria-label="Defect title" />
+              <Select name="severity" defaultValue="medium" aria-label="Severity"><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></Select>
+              <Textarea name="steps" rows={2} placeholder="Steps to reproduce" aria-label="Steps" className="md:col-span-2" />
+              <Input name="expected" placeholder="Expected" aria-label="Expected" />
+              <Input name="actual" placeholder="Actual" aria-label="Actual" />
+              <div><Button kind="primary">Report</Button></div>
+            </form></Edit>}>
+            {defects.length === 0 ? <p className="text-[13px] text-muted">No defects reported against this task. An open critical defect blocks its release.</p> : (
+              <ul className="space-y-2">{defects.map(d => (
+                <li key={d.id} className="rounded-lg border border-line bg-surface-2 px-3 py-2.5">
+                  <div className="flex flex-wrap items-center gap-1.5"><span className="font-mono text-xs text-muted">{d.ref}</span><Pill tone={SEVERITY_TONE[d.severity]}>{d.severity}</Pill><Pill tone={['resolved', 'wont_fix'].includes(d.status) ? 'ok' : undefined}>{d.status.replace('_', ' ')}</Pill></div>
+                  <p className="mt-1 text-[13px]">{d.title}</p>
+                  {(d.expected || d.actual) && <p className="mt-0.5 text-xs text-muted">Expected {d.expected ?? '—'} · got {d.actual ?? '—'}</p>}
+                  {d.resolution && <p className="mt-0.5 text-xs text-ok">{d.resolution}</p>}
+                  {['open', 'fixing'].includes(d.status) && (
+                    <form action={updateDefect} className="mt-2 flex flex-wrap gap-1.5"><H /><input type="hidden" name="id" value={d.id} />
+                      <Input name="resolution" placeholder="Resolution (needed to resolve)" aria-label="Resolution" className="h-8 min-w-40 flex-1 text-xs" />
+                      {d.status === 'open' && <Button name="status" value="fixing" className="h-8 text-xs">Fixing</Button>}
+                      <Button name="status" value="resolved" className="h-8 text-xs">Resolved</Button>
+                    </form>
+                  )}
+                </li>))}</ul>
+            )}
+          </Cell>
+
+          <Cell span={{ md: 6, xl: 4 }} icon={Scale} title="Governing standards" href="/studio/knowledge?category=architecture_standard">
+            {standards.length ? <ul className="space-y-1.5">{standards.map(s => <li key={s.ref} className="text-[13px]"><span className="font-mono text-[11px] text-muted">{s.ref}</span> {s.title}</li>)}</ul>
+              : <p className="text-[13px] text-muted">Every task follows the studio&apos;s governing standards (security, data isolation, design, process). They&apos;re included in assignments as approved knowledge, not tracked as tasks.</p>}
           </Cell>
 
           <Cell span={{ md: 6, xl: 4 }} icon={History} title="Approval history">

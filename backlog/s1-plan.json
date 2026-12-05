@@ -14,11 +14,15 @@
       "status": "review",
       "deps": [],
       "security": false,
-      "acceptance": "Spec in docs/MASTER_SPECIFICATION.md matches the founder's text. Backlog generator reports every requirement in exactly one task.",
+      "acceptance": [
+        "Spec in docs/MASTER_SPECIFICATION.md matches the founder's text.",
+        "Backlog generator traces every requirement to at least one task and files no standard as a deliverable."
+      ],
       "sources": "SPEC-36, AMD-FA-001",
       "evidence": [
         "Spec committed verbatim to docs/MASTER_SPECIFICATION.md. scripts/build-backlog.mjs: 1,421 requirements in 201 tasks, coverage check passed."
-      ]
+      ],
+      "covers": []
     },
     {
       "ref": "S1-02",
@@ -31,10 +35,17 @@
         "S1-01"
       ],
       "security": true,
-      "acceptance": "Migrations build a fresh database. Workspaces enforce engagement-has-organization and product-has-none. Audit rows are written for every change with secrets redacted.",
+      "acceptance": [
+        "Migrations build a fresh database.",
+        "Workspaces enforce engagement-has-organization and product-has-none.",
+        "Audit rows are written for every change with secrets redacted."
+      ],
       "sources": "SPEC-3, SPEC-30, SPEC-31, AMD-OW-004",
       "evidence": [
         "npm run test:db: 23 of 23 policy and integrity tests pass (cross-organization read/write/delete, customer and contractor scope, status, approval and immutability rules)."
+      ],
+      "covers": [
+        "SPEC-31|*"
       ]
     },
     {
@@ -48,11 +59,16 @@
         "S1-02"
       ],
       "security": true,
-      "acceptance": "A task can't reach Accepted without verified evidence and founder acceptance, or Released without a verified release. Dependency cycles are rejected. Approvals can't be edited or deleted.",
+      "acceptance": [
+        "A task can't reach Accepted without verified evidence and founder acceptance, or Released without a verified release.",
+        "Dependency cycles are rejected.",
+        "Approvals can't be edited or deleted."
+      ],
       "sources": "AMD-FA-001, SPEC-18, SPEC-12",
       "evidence": [
         "npm run test:db: 23 of 23 policy and integrity tests pass (cross-organization read/write/delete, customer and contractor scope, status, approval and immutability rules)."
-      ]
+      ],
+      "covers": []
     },
     {
       "ref": "S1-04",
@@ -65,11 +81,16 @@
         "S1-02"
       ],
       "security": true,
-      "acceptance": "Knowledge revisions are immutable and versioned; only founder or admin approve; restricted records are founder or admin only. Assignments freeze their text and context manifest. Agent results become unverified evidence.",
+      "acceptance": [
+        "Knowledge revisions are immutable and versioned; only founder or admin approve; restricted records are founder or admin only.",
+        "Assignments freeze their text and context manifest.",
+        "Agent results become unverified evidence."
+      ],
       "sources": "AMD-FA-002, AMD-FA-003",
       "evidence": [
         "npm run test:db: 23 of 23 policy and integrity tests pass (cross-organization read/write/delete, customer and contractor scope, status, approval and immutability rules)."
-      ]
+      ],
+      "covers": []
     },
     {
       "ref": "S1-05",
@@ -84,11 +105,14 @@
         "S1-04"
       ],
       "security": true,
-      "acceptance": "Automated tests prove: customers can't read, write or delete another organization's rows; customers never see internal products, tasks, knowledge or assignments; contractors see only assigned workspaces; status, approval and immutability rules hold.",
+      "acceptance": [
+        "Automated tests prove: customers can't read, write or delete another organization's rows; customers never see internal products, tasks, knowledge or assignments; contractors see only assigned workspaces; status, approval and immutability rules hold."
+      ],
       "sources": "AMD-OW-004",
       "evidence": [
         "npm run test:db: 23 of 23 policy and integrity tests pass (cross-organization read/write/delete, customer and contractor scope, status, approval and immutability rules)."
-      ]
+      ],
+      "covers": []
     },
     {
       "ref": "S1-06",
@@ -101,11 +125,15 @@
         "S1-01"
       ],
       "security": false,
-      "acceptance": "Typecheck, lint and tests run in CI on every push. The app runs locally against the dev database.",
+      "acceptance": [
+        "Typecheck, lint and tests run in CI on every push.",
+        "The app runs locally against the dev database."
+      ],
       "sources": "SPEC-32",
       "evidence": [
         "next build succeeds; tsc --noEmit clean; app runs locally against the dev database. CI workflow not yet added."
-      ]
+      ],
+      "covers": []
     },
     {
       "ref": "S1-07",
@@ -118,11 +146,17 @@
         "S1-06"
       ],
       "security": false,
-      "acceptance": "Gallery page shows type scale, color tokens in light and dark, buttons, inputs, tables, status chips, dialogs and empty states. Founder approves it on desktop and phone.",
+      "acceptance": [
+        "Gallery page shows type scale, color tokens in light and dark, buttons, inputs, tables, status chips, dialogs and empty states.",
+        "Founder approves it on desktop and phone."
+      ],
       "sources": "SPEC-29, AMD-OW-006",
       "evidence": [
         "Component gallery at /studio/gallery, screenshotted in light and dark. Waiting on founder design approval.",
         "tests/e2e/walkthrough.mjs: 13 of 13 browser steps pass against the dev server (founder, contractor and customer sessions; desktop, phone, light and dark)."
+      ],
+      "covers": [
+        "AMD-FA-004|Component library"
       ]
     },
     {
@@ -137,8 +171,13 @@
         "S1-17"
       ],
       "security": true,
-      "acceptance": "Staff can't reach the Command Center without MFA. Invites are single-use and expire in 7 days. Founder acceptance requires an MFA-verified session.",
-      "sources": "SPEC-3, AMD-FD-001"
+      "acceptance": [
+        "Staff can't reach the Command Center without MFA.",
+        "Invites are single-use and expire in 7 days.",
+        "Founder acceptance requires an MFA-verified session."
+      ],
+      "sources": "SPEC-3, AMD-FD-001",
+      "covers": []
     },
     {
       "ref": "S1-09",
@@ -151,10 +190,17 @@
         "S1-07"
       ],
       "security": false,
-      "acceptance": "Every nav item routes to a working page or a clearly labeled not-yet-built page. No dead buttons.",
+      "acceptance": [
+        "Every nav item routes to a working page or a clearly labeled not-yet-built page.",
+        "No dead buttons."
+      ],
       "sources": "SPEC-5, AMD-FA-001",
       "evidence": [
         "tests/e2e/walkthrough.mjs: 13 of 13 browser steps pass against the dev server (founder, contractor and customer sessions; desktop, phone, light and dark)."
+      ],
+      "covers": [
+        "SPEC-5|*",
+        "AMD-FA-001|Internal product management"
       ]
     },
     {
@@ -169,10 +215,18 @@
         "S1-03"
       ],
       "security": false,
-      "acceptance": "Shows every task with status, priority, module, release and estimates. Filters by status, module, release, security-critical and readiness. Priority changes save and are audited.",
+      "acceptance": [
+        "Shows every task with status, priority, module, release and estimates.",
+        "Filters by status, module, release, security-critical and readiness.",
+        "Priority changes save and are audited."
+      ],
       "sources": "AMD-FA-001",
       "evidence": [
         "tests/e2e/walkthrough.mjs: 13 of 13 browser steps pass against the dev server (founder, contractor and customer sessions; desktop, phone, light and dark)."
+      ],
+      "covers": [
+        "AMD-FA-001|Master development backlog",
+        "AMD-FA-001|Minimum for the first release"
       ]
     },
     {
@@ -186,10 +240,19 @@
         "S1-10"
       ],
       "security": true,
-      "acceptance": "All task fields editable. Status changes that break a rule show the rule in plain words. Evidence can be added; verification records who verified. Requirements linked to the task are listed with their source lines.",
+      "acceptance": [
+        "All task fields editable.",
+        "Status changes that break a rule show the rule in plain words.",
+        "Evidence can be added; verification records who verified.",
+        "Requirements linked to the task are listed with their source lines."
+      ],
       "sources": "AMD-FA-001",
       "evidence": [
         "tests/e2e/walkthrough.mjs: 13 of 13 browser steps pass against the dev server (founder, contractor and customer sessions; desktop, phone, light and dark)."
+      ],
+      "covers": [
+        "AMD-FA-001|Development task records",
+        "AMD-FA-001|Master development backlog / Supplementary|Development evidence|GitHub repository and branch references|Revision-specific approval history|Task dependencies and lifecycle gates"
       ]
     },
     {
@@ -203,10 +266,16 @@
         "S1-11"
       ],
       "security": false,
-      "acceptance": "Choose 15 min, 30 min, 1 h, 2 h, 4 h or custom. Recommendations exclude blocked tasks and tasks with unfinished dependencies, show founder and engineering time separately, and open the task with Generate Assignment one click away.",
+      "acceptance": [
+        "Choose 15 min, 30 min, 1 h, 2 h, 4 h or custom.",
+        "Recommendations exclude blocked tasks and tasks with unfinished dependencies, show founder and engineering time separately, and open the task with Generate Assignment one click away."
+      ],
       "sources": "AMD-FA-001",
       "evidence": [
         "tests/e2e/walkthrough.mjs: 13 of 13 browser steps pass against the dev server (founder, contractor and customer sessions; desktop, phone, light and dark)."
+      ],
+      "covers": [
+        "AMD-FA-001|Available Time"
       ]
     },
     {
@@ -221,10 +290,16 @@
         "S1-04"
       ],
       "security": true,
-      "acceptance": "Create records and revisions, approve or reject drafts, see history. AI-generated and draft content is labeled distinctly from approved content.",
+      "acceptance": [
+        "Create records and revisions, approve or reject drafts, see history.",
+        "AI-generated and draft content is labeled distinctly from approved content."
+      ],
       "sources": "AMD-FA-002",
       "evidence": [
         "tests/e2e/walkthrough.mjs: 13 of 13 browser steps pass against the dev server (founder, contractor and customer sessions; desktop, phone, light and dark)."
+      ],
+      "covers": [
+        "AMD-FA-002|Studio Knowledge Core"
       ]
     },
     {
@@ -239,10 +314,22 @@
         "S1-13"
       ],
       "security": true,
-      "acceptance": "From any task: pick OVERWATCH, Claude Code, Codex or custom; include or exclude each context record; copy or download as Markdown or JSON. Restricted records are excluded unless explicitly included. Every generated assignment is saved with its exact context revisions. Pasted results become unverified evidence.",
+      "acceptance": [
+        "From any task: pick OVERWATCH, Claude Code, Codex or custom; include or exclude each context record; copy or download as Markdown or JSON.",
+        "Restricted records are excluded unless explicitly included.",
+        "Every generated assignment is saved with its exact context revisions.",
+        "Pasted results become unverified evidence."
+      ],
       "sources": "AMD-FA-002, SPEC-19",
       "evidence": [
         "tests/e2e/walkthrough.mjs: 13 of 13 browser steps pass against the dev server (founder, contractor and customer sessions; desktop, phone, light and dark)."
+      ],
+      "covers": [
+        "AMD-FA-001|Development prompt generation",
+        "AMD-FA-002|Context-aware assignment generation",
+        "AMD-FA-002|First-release requirements",
+        "SPEC-19|*",
+        "AMD-FA-001|Master development backlog / Supplementary|Prompt revision history|Engineering assignment management"
       ]
     },
     {
@@ -256,10 +343,16 @@
         "S1-11"
       ],
       "security": false,
-      "acceptance": "A release can't be marked released until a person verifies the deployment. The changelog lists accepted tasks in the release.",
+      "acceptance": [
+        "A release can't be marked released until a person verifies the deployment.",
+        "The changelog lists accepted tasks in the release."
+      ],
       "sources": "AMD-FA-001",
       "evidence": [
         "Releases page built: changelog, limitations, deployment verification form. Not yet exercised by the walkthrough."
+      ],
+      "covers": [
+        "AMD-FA-001|Release management"
       ]
     },
     {
@@ -273,10 +366,16 @@
         "S1-09"
       ],
       "security": false,
-      "acceptance": "Changing branding in Settings changes the app with no code change. Only founder or admin can edit it.",
+      "acceptance": [
+        "Changing branding in Settings changes the app with no code change.",
+        "Only founder or admin can edit it."
+      ],
       "sources": "AMD-FD-001, D-28",
       "evidence": [
         "tests/e2e/walkthrough.mjs: 13 of 13 browser steps pass against the dev server (founder, contractor and customer sessions; desktop, phone, light and dark)."
+      ],
+      "covers": [
+        "AMD-FA-001|Master development backlog / Supplementary|Configurable studio branding"
       ]
     },
     {
@@ -289,8 +388,14 @@
       "blocked": "Needs the founder to create free Supabase and Vercel accounts",
       "deps": [],
       "security": true,
-      "acceptance": "Dev and staging databases exist on the free tier. Preview deploys per branch. No key works in two environments. No paid plan.",
-      "sources": "AMD-OW-004, AMD-OW-006, D-21"
+      "acceptance": [
+        "Dev and staging databases exist on the free tier.",
+        "Preview deploys per branch.",
+        "No key works in two environments.",
+        "No paid plan."
+      ],
+      "sources": "AMD-OW-004, AMD-OW-006, D-21",
+      "covers": []
     },
     {
       "ref": "S1-18",
@@ -304,11 +409,15 @@
         "S1-04"
       ],
       "security": false,
-      "acceptance": "Dev gets synthetic users and the Ridgeline demo. Production bootstrap loads only the Studio OS product, backlog, agents, templates and knowledge, with no synthetic users.",
+      "acceptance": [
+        "Dev gets synthetic users and the Ridgeline demo.",
+        "Production bootstrap loads only the Studio OS product, backlog, agents, templates and knowledge, with no synthetic users."
+      ],
       "sources": "SPEC-34",
       "evidence": [
         "supabase/seed.sql (dev) and supabase/bootstrap/product.sql (production, no synthetic users) generated by scripts/build-seed.mjs."
-      ]
+      ],
+      "covers": []
     },
     {
       "ref": "S1-20",
@@ -321,10 +430,46 @@
         "S1-07"
       ],
       "security": false,
-      "acceptance": "Command Center, product workspace (overview, board, list), task workspace, Available Time, assignment builder and Knowledge library use the bento cell library on real data only. Provisional estimates can be proposed in bulk and are flagged. Works on desktop and phone. All existing tests still pass.",
+      "acceptance": [
+        "Command Center, product workspace (overview, board, list), task workspace, Available Time, assignment builder and Knowledge library use the bento cell library on real data only.",
+        "Provisional estimates can be proposed in bulk and are flagged.",
+        "Works on desktop and phone.",
+        "All existing tests still pass."
+      ],
       "sources": "AMD-FA-004",
       "evidence": [
         "Redesign built on the existing schema and actions. npm run test:db: 24 of 24 pass (adds provisional-estimate test). scripts/e2e.sh: 13 of 13 browser steps pass, with screenshots of every redesigned screen on desktop and phone."
+      ],
+      "covers": [
+        "AMD-FA-004|Screens",
+        "AMD-FA-005|Layout corrections"
+      ]
+    },
+    {
+      "ref": "S1-21",
+      "module": "Product Development",
+      "title": "Work taxonomy: standards, requirements, epics, executable tasks, criteria and defects",
+      "eng": 420,
+      "founder": 30,
+      "status": "review",
+      "deps": [
+        "S1-03"
+      ],
+      "security": true,
+      "description": "Separate governing standards and context from requirements, group work into epics, mark spec-drafted tasks as needing refinement, store acceptance criteria as records met only against verified evidence, and track defects apart from features.",
+      "acceptance": [
+        "Every line of the spec and amendments is a standard, a requirement or context, and every requirement traces to at least one task",
+        "Standards are never tasks; they are compiled into an approved knowledge record that assignments include",
+        "Draft tasks can't start work or be recommended until refined",
+        "A task can't be accepted while any acceptance criterion is unmet, and a criterion is met only against verified evidence",
+        "Defects have severity and status, and an open critical defect blocks its release"
+      ],
+      "sources": "AMD-FA-005",
+      "covers": [
+        "AMD-FA-005|Work taxonomy"
+      ],
+      "evidence": [
+        "Migration 0006 plus the regenerated backlog. npm run test:db passes, including new taxonomy tests. Backlog generator coverage check passes."
       ]
     },
     {
@@ -342,11 +487,15 @@
         "S1-14",
         "S1-15",
         "S1-16",
-        "S1-20"
+        "S1-20",
+        "S1-21"
       ],
       "security": false,
-      "acceptance": "Founder runs the S1 checklist on a preview link and records acceptance per task.",
-      "sources": "AMD-FA-001"
+      "acceptance": [
+        "Founder runs the S1 checklist on a preview link and records acceptance per task."
+      ],
+      "sources": "AMD-FA-001",
+      "covers": []
     }
   ]
 }

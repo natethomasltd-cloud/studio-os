@@ -8,7 +8,8 @@ after(end);
 const customerTables = ['organizations', 'workspaces', 'requirements', 'tasks', 'approvals', 'attachments'];
 const studioOnly = ['task_dependencies', 'task_code_refs', 'evidence', 'releases', 'knowledge_records', 'knowledge_revisions',
   'ai_agents', 'prompt_templates', 'assignments', 'assignment_results', 'ai_conversations', 'ai_messages',
-  'ai_action_proposals', 'ai_usage_events', 'ai_budgets', 'audit_log', 'outbox_events', 'studio_members'];
+  'ai_action_proposals', 'ai_usage_events', 'ai_budgets', 'audit_log', 'outbox_events', 'studio_members',
+  'epics', 'task_standards', 'acceptance_criteria', 'defects', 'requirement_trace'];
 
 test('signed-out visitors read nothing', async () => {
   await as(null, async (q) => {

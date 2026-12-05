@@ -440,3 +440,25 @@ Studio OS presents information as a modular, bento-grid workspace with progressi
 - Knowledge Core as a categorized visual library with search and filtering.
 - Responsive desktop and mobile layouts.
 - Dashboard layouts designed so future customization, cell rearrangement and per-user workspace preferences need no architectural rework. Full drag-and-drop customization is not required yet.
+
+## AMD-FA-005 — Work taxonomy and mobile Command Center
+
+### Work taxonomy
+
+- Distinguish governing standards, requirements, epics, executable tasks, acceptance criteria and defects.
+- Preserve every original requirement.
+- The development backlog consists of meaningful, executable assignments; architectural principles are not independent development tasks.
+- Maintain complete traceability between requirements and implementation tasks.
+
+### Layout corrections
+
+- Board columns and cards never overlap.
+- Cells size to their content; no large unnecessary empty space.
+
+### Mobile Command Center
+
+- A dedicated mobile Command Center optimized for quick approvals, Available Time, agent communication and notifications, rather than the desktop dashboard stacked vertically.
+
+### Direction
+
+- Continue toward deployment and the R1 commercial functionality: sales pipeline, customer records, discovery questionnaires, meetings and requirements management.

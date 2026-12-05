@@ -31,9 +31,10 @@ export type TaskRow = {
   id: string; ref: string; module: string | null; title: string; status: string; priority: number; business_impact: number;
   security_critical: boolean; est_engineering_minutes: number | null; est_founder_minutes: number | null; estimate_provisional: boolean;
   release_version: string | null; release_name: string | null; open_dependencies: number; unblocks: number; requirement_count: number; source_section: string | null;
+  needs_refinement: boolean; epic_ref: string | null; epic_title: string | null; open_defects: number;
 };
 
-export type TaskFilter = { status?: string; module?: string; release?: string; q?: string; security?: boolean; ready?: boolean; sort?: string; provisional?: boolean };
+export type TaskFilter = { status?: string; module?: string; release?: string; q?: string; security?: boolean; ready?: boolean; sort?: string; provisional?: boolean; kind?: string; epic?: string };
 
 export async function listTasks(q: Query, wsId: string, f: TaskFilter) {
   const where: string[] = ['t.workspace_id = $1'];
@@ -46,14 +47,18 @@ export async function listTasks(q: Query, wsId: string, f: TaskFilter) {
   if (f.q) { params.push(`%${f.q}%`); where.push(`(t.title ilike $${params.length} or t.ref ilike $${params.length})`); }
   if (f.security) where.push('t.security_critical');
   if (f.provisional) where.push('t.estimate_provisional');
+  if (f.kind === 'executable') where.push('not t.needs_refinement');
+  else if (f.kind === 'draft') where.push('t.needs_refinement');
+  if (f.epic) add('e.ref = ?', f.epic);
   if (f.ready) where.push(`t.open_dependencies = 0 and t.status in ('backlog','ready')`);
   const order = f.sort === 'ref' ? 't.ref' : f.sort === 'module' ? 't.module, t.priority, t.ref'
     : `case t.status when 'review' then 0 when 'testing' then 1 when 'in_development' then 2 when 'blocked' then 3 when 'ready' then 4 when 'backlog' then 5 else 6 end, r.version nulls last, t.priority, t.ref`;
   return q<TaskRow>(`select t.id, t.ref, t.module, t.title, t.status::text, t.priority, t.business_impact, t.security_critical,
       t.est_engineering_minutes, t.est_founder_minutes, t.estimate_provisional, r.version as release_version, r.name as release_name,
-      t.open_dependencies::int, t.unblocks::int, t.source_section,
-      (select count(*)::int from task_requirements tr where tr.task_id = t.id) requirement_count
-    from task_readiness t left join releases r on r.id = t.target_release_id
+      t.open_dependencies::int, t.unblocks::int, t.source_section, t.needs_refinement, e.ref epic_ref, e.title epic_title,
+      (select count(*)::int from task_requirements tr where tr.task_id = t.id) requirement_count,
+      (select count(*)::int from defects d where d.found_in_task_id = t.id and d.status in ('open','fixing')) open_defects
+    from task_readiness t left join releases r on r.id = t.target_release_id left join epics e on e.id = t.epic_id
     where ${where.join(' and ')} order by ${order} limit 500`, params);
 }
 
@@ -61,7 +66,9 @@ export async function taskFacets(q: Query, wsId: string) {
   const modules = await q<{ module: string; n: number }>(`select module, count(*)::int n from tasks where workspace_id = $1 and module is not null group by module order by module`, [wsId]);
   const releases = await q<{ id: string; version: string; name: string; status: string }>(`select id, version, name, status::text from releases where workspace_id = $1 order by case when version = 'later' then 'zzz' else version end`, [wsId]);
   const counts = await q<{ status: string; n: number }>(`select status::text, count(*)::int n from tasks where workspace_id = $1 group by status`, [wsId]);
-  return { modules, releases, counts: Object.fromEntries(counts.map(c => [c.status, c.n])) as Record<string, number> };
+  const epics = await q<{ ref: string; title: string; version: string | null; n: number }>(`select e.ref, e.title, r.version, count(t.id)::int n from epics e left join releases r on r.id = e.target_release_id left join tasks t on t.epic_id = e.id where e.workspace_id = $1 group by e.id, r.version order by case when r.version = 'later' then 'zzz' else r.version end, e.ref`, [wsId]);
+  const [kinds] = await q<{ executable: number; draft: number }>(`select count(*) filter (where not needs_refinement)::int executable, count(*) filter (where needs_refinement)::int draft from tasks where workspace_id = $1`, [wsId]);
+  return { modules, releases, epics, kinds, counts: Object.fromEntries(counts.map(c => [c.status, c.n])) as Record<string, number> };
 }
 
 export type TaskDetail = TaskRow & {
@@ -73,10 +80,11 @@ export type TaskDetail = TaskRow & {
 
 export async function getTask(q: Query, wsId: string, ref: string) {
   const [task] = await q<TaskDetail>(`select t.*, t.status::text, r.version as release_version, r.name as release_name, t.open_dependencies::int, t.unblocks::int,
+      e.ref epic_ref, e.title epic_title, 0 open_defects,
       (select count(*)::int from task_requirements tr where tr.task_id = t.id) requirement_count
-    from task_readiness t left join releases r on r.id = t.target_release_id where t.workspace_id = $1 and t.ref = $2`, [wsId, ref]);
+    from task_readiness t left join releases r on r.id = t.target_release_id left join epics e on e.id = t.epic_id where t.workspace_id = $1 and t.ref = $2`, [wsId, ref]);
   if (!task) return null;
-  const [requirements, dependsOn, dependents, evidence, codeRefs, assignments, approvals] = await Promise.all([
+  const [requirements, dependsOn, dependents, evidence, codeRefs, assignments, approvals, criteria, defects, standards] = await Promise.all([
     q<{ ref: string; title: string; source_doc: string; source_line: number; security_critical: boolean }>(`select r.ref, r.title, r.source_doc, r.source_line, r.security_critical from task_requirements tr join requirements r on r.id = tr.requirement_id where tr.task_id = $1 order by r.ref`, [task.id]),
     q<{ id: string; ref: string; title: string; status: string }>(`select p.id, p.ref, p.title, p.status::text from task_dependencies d join tasks p on p.id = d.depends_on_id where d.task_id = $1 order by p.ref`, [task.id]),
     q<{ id: string; ref: string; title: string; status: string }>(`select c.id, c.ref, c.title, c.status::text from task_dependencies d join tasks c on c.id = d.task_id where d.depends_on_id = $1 order by c.ref`, [task.id]),
@@ -85,8 +93,33 @@ export async function getTask(q: Query, wsId: string, ref: string) {
     q<{ id: string; kind: string; value: string; url: string | null }>(`select id, kind, value, url from task_code_refs where task_id = $1 order by created_at`, [task.id]),
     q<{ id: string; version: number; agent: string; status: string; created_at: string; content_hash: string }>(`select a.id, a.version, g.name agent, a.status, a.created_at, a.content_hash from assignments a join ai_agents g on g.id = a.agent_id where a.task_id = $1 order by a.version desc`, [task.id]),
     q<{ id: string; kind: string; decision: string; authority: string; note: string | null; created_at: string; approver: string | null }>(`select a.id, a.kind, a.decision, a.authority, a.note, a.created_at, p.display_name approver from approvals a left join profiles p on p.id = a.approver_id where a.subject_type = 'task' and a.subject_id = $1 order by a.created_at desc`, [task.id]),
+    q<Criterion>(`select c.id, c.position, c.statement, c.status::text, c.evidence_id, c.decided_at, p.display_name decider from acceptance_criteria c left join profiles p on p.id = c.decided_by where c.task_id = $1 order by c.position`, [task.id]),
+    q<DefectRow>(`${DEFECT_SQL} where d.found_in_task_id = $1 or d.fix_task_id = $1 order by d.created_at desc`, [task.id]),
+    q<{ ref: string; title: string }>(`select r.ref, r.title from task_standards ts join requirements r on r.id = ts.requirement_id where ts.task_id = $1 order by r.ref`, [task.id]),
   ]);
-  return { task, requirements, dependsOn, dependents, evidence, codeRefs, assignments, approvals };
+  return { task, requirements, dependsOn, dependents, evidence, codeRefs, assignments, approvals, criteria, defects, standards };
+}
+
+export type Criterion = { id: string; position: number; statement: string; status: string; evidence_id: string | null; decided_at: string | null; decider: string | null };
+export type DefectRow = { id: string; ref: string; title: string; severity: string; status: string; steps: string | null; expected: string | null; actual: string | null; resolution: string | null; created_at: string; task_ref: string | null; reporter: string | null };
+const DEFECT_SQL = `select d.id, d.ref, d.title, d.severity::text, d.status::text, d.steps, d.expected, d.actual, d.resolution, d.created_at, t.ref task_ref, p.display_name reporter
+  from defects d left join tasks t on t.id = d.found_in_task_id left join profiles p on p.id = d.reported_by`;
+
+export async function listDefects(q: Query, wsId: string, open = true) {
+  return q<DefectRow>(`${DEFECT_SQL} where d.workspace_id = $1 and ($2::boolean is false or d.status in ('open','fixing'))
+    order by case d.severity when 'critical' then 0 when 'high' then 1 when 'medium' then 2 else 3 end, d.created_at desc limit 200`, [wsId, open]);
+}
+
+// Requirements by type, with how many tasks deliver each one (requirement_trace view).
+export async function traceSummary(q: Query, wsId: string) {
+  return q<{ requirement_type: string; total: number; traced: number; accepted: number }>(
+    `select requirement_type::text, count(*)::int total, count(*) filter (where tasks > 0)::int traced, count(*) filter (where delivered > 0)::int accepted
+     from requirement_trace where workspace_id = $1 group by 1 order by 1`, [wsId]);
+}
+
+export async function listStandards(q: Query, wsId: string) {
+  return q<{ ref: string; title: string; section: string; grp: string; security_critical: boolean; source_doc: string; source_line: number; governs: number }>(
+    `select r.ref, r.title, r.section, r.grp, r.security_critical, r.source_doc, r.source_line, v.governs from requirement_trace v join requirements r on r.id = v.id where v.workspace_id = $1 and v.requirement_type = 'standard' order by r.section, r.source_line`, [wsId]);
 }
 
 export type Rec = { task_id: string; ref: string; title: string; module: string | null; priority: number; status: string; est_founder_minutes: number; est_engineering_minutes: number | null; estimate_provisional: boolean; business_impact: number; unblocks: number; security_critical: boolean; score: number; reason: string };
@@ -183,7 +216,7 @@ export async function coverage(q: Query, wsId: string) {
        count(*) filter (where exists (select 1 from task_requirements tr join tasks t on t.id = tr.task_id where tr.requirement_id = r.id and t.status in ('accepted','released')))::int accepted,
        count(*) filter (where r.security_critical)::int security,
        count(*) filter (where r.security_critical and exists (select 1 from task_requirements tr join tasks t on t.id = tr.task_id where tr.requirement_id = r.id and t.status in ('accepted','released')))::int security_accepted
-     from requirements r where r.workspace_id = $1`, [wsId]);
+     from requirements r where r.workspace_id = $1 and r.requirement_type = 'requirement'`, [wsId]);
   return c;
 }
 

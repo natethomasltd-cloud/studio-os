@@ -201,21 +201,76 @@ test('Available Time recommends only ready, unblocked work that fits the founder
   });
 });
 
-test('provisional estimates fill only empty estimates, are flagged, and only founder or admin can propose', async () => {
+test('provisional estimates fill only empty estimates on executable work, are flagged, and only founder or admin can propose', async () => {
   const sos = await sosId();
   await as('founder', async (q) => {
+    const [rel] = await q(`select id from releases where workspace_id = $1 and version = '0.2.0'`, [sos]);
+    const [fresh] = await q(`insert into tasks (workspace_id, ref, title, target_release_id) values ($1, 'EST-1', 'needs an estimate', $2) returning id`, [sos, rel.id]);
     const [before] = await q(`select est_founder_minutes f from tasks where workspace_id = $1 and ref = 'S1-12'`, [sos]);
     const [{ n }] = await q(`select propose_estimates($1) n`, [sos]);
-    assert.ok(n > 50, `estimated ${n}`);
+    assert.ok(n >= 1, `estimated ${n}`);
+    const [t] = await q(`select est_founder_minutes f, estimate_provisional p from tasks where id = $1`, [fresh.id]);
+    assert.ok(t.f > 0); assert.equal(t.p, true);
     const [after] = await q(`select est_founder_minutes f, estimate_provisional p from tasks where workspace_id = $1 and ref = 'S1-12'`, [sos]);
     assert.equal(after.f, before.f, 'existing estimate untouched'); assert.equal(after.p, false);
-    const [later] = await q(`select count(*)::int n from tasks t join releases r on r.id = t.target_release_id where t.workspace_id = $1 and r.version = 'later' and t.estimate_provisional`, [sos]);
-    assert.equal(later.n, 0, 'Later work is not estimated');
-    const [prov] = await q(`select count(*)::int n from recommend_tasks($1, 240, 50) where estimate_provisional`, [sos]);
-    assert.ok(prov.n > 0, 'provisional work is recommendable and flagged');
+    const [drafts] = await q(`select count(*)::int n from tasks where workspace_id = $1 and needs_refinement and estimate_provisional`, [sos]);
+    assert.equal(drafts.n, 0, 'drafts are not estimated');
   });
   await as('contractor', async (q) => {
     const r = await q.savepoint(`select propose_estimates($1)`, [sos]);
     assert.equal(r.ok, false);
+  });
+});
+
+test('standards and context are never filed as deliverables; drafts cannot start or be recommended', async () => {
+  const sos = await sosId();
+  await as('founder', async (q) => {
+    const id = await newTask(q, sos);
+    const [std] = await q(`select id from requirements where workspace_id = $1 and requirement_type = 'standard' limit 1`, [sos]);
+    const [ctx] = await q(`select id from requirements where workspace_id = $1 and requirement_type = 'context' limit 1`, [sos]);
+    assert.equal((await q.savepoint(`insert into task_requirements values ($1, $2, $3)`, [sos, id, std.id])).ok, false, 'standard as deliverable');
+    assert.equal((await q.savepoint(`insert into task_requirements values ($1, $2, $3)`, [sos, id, ctx.id])).ok, false, 'context as deliverable');
+    assert.equal((await q.savepoint(`insert into task_standards values ($1, $2, $3)`, [sos, id, std.id])).ok, true, 'standard governs a task');
+    const [draft] = await q(`select id, ref from tasks where workspace_id = $1 and needs_refinement limit 1`, [sos]);
+    const r = await q.savepoint(`update tasks set status = 'in_development' where id = $1`, [draft.id]);
+    assert.equal(r.ok, false); assert.match(r.error, /Refine it/);
+    const [rec] = await q(`select count(*)::int n from recommend_tasks($1, 1440, 500) rt join tasks t on t.id = rt.task_id where t.needs_refinement`, [sos]);
+    assert.equal(rec.n, 0);
+    const [{ n }] = await q(`select count(*)::int n from requirement_trace where workspace_id = $1 and requirement_type = 'requirement' and tasks = 0`, [sos]);
+    assert.equal(n, 0, 'every requirement traces to a task');
+  });
+});
+
+test('acceptance needs every criterion met, and a criterion is met only against verified evidence on the same task', async () => {
+  const sos = await sosId();
+  await as('founder', async (q) => {
+    const id = await newTask(q, sos), other = await newTask(q, sos);
+    const [c1] = await q(`insert into acceptance_criteria (workspace_id, task_id, position, statement) values ($1, $2, 1, 'it works') returning id`, [sos, id]);
+    const [unver] = await q(`insert into evidence (workspace_id, task_id, kind, summary) values ($1, $2, 'note', 'claimed') returning id`, [sos, id]);
+    const [elsewhere] = await q(`insert into evidence (workspace_id, task_id, kind, summary, verified_at) values ($1, $2, 'note', 'other task', now()) returning id`, [sos, other]);
+    assert.equal((await q.savepoint(`update acceptance_criteria set status = 'met', evidence_id = $2 where id = $1`, [c1.id, unver.id])).ok, false, 'unverified evidence');
+    assert.equal((await q.savepoint(`update acceptance_criteria set status = 'met', evidence_id = $2 where id = $1`, [c1.id, elsewhere.id])).ok, false, 'evidence from another task');
+    const [ok] = await q(`insert into evidence (workspace_id, task_id, kind, summary, verified_at) values ($1, $2, 'test_run', 'passes', now()) returning id`, [sos, id]);
+    await q(`insert into approvals (workspace_id, kind, subject_type, subject_id, decision, approver_id, authority) values ($1, 'founder_acceptance', 'task', $2, 'approved', $3, 'founder')`, [sos, id, USERS.founder]);
+    const blocked = await q.savepoint(`update tasks set status = 'accepted' where id = $1`, [id]);
+    assert.equal(blocked.ok, false); assert.match(blocked.error, /criteria not yet met/);
+    await q(`update acceptance_criteria set status = 'met', evidence_id = $2 where id = $1`, [c1.id, ok.id]);
+    const [c] = await q(`select decided_by from acceptance_criteria where id = $1`, [c1.id]);
+    assert.equal(c.decided_by, USERS.founder);
+    assert.equal((await q.savepoint(`update tasks set status = 'accepted' where id = $1`, [id])).ok, true);
+  }, { aal: 'aal2' });
+});
+
+test('defects get references, need a resolution to close, and an open critical defect blocks its release', async () => {
+  const sos = await sosId();
+  await as('founder', async (q) => {
+    const [rel] = await q(`insert into releases (workspace_id, version, name) values ($1, '8.8.8', 'test') returning id`, [sos]);
+    const [d] = await q(`insert into defects (workspace_id, ref, title, severity, found_in_release_id) values ($1, '', 'Crash on save', 'critical', $2) returning id, ref, reported_by`, [sos, rel.id]);
+    assert.match(d.ref, /^DEF-\d{3}$/); assert.equal(d.reported_by, USERS.founder);
+    const r = await q.savepoint(`update releases set status = 'released', released_at = now(), deployment_verified_by = $2, deployment_verified_at = now() where id = $1`, [rel.id, USERS.founder]);
+    assert.equal(r.ok, false); assert.match(r.error, /critical defect/);
+    assert.equal((await q.savepoint(`update defects set status = 'resolved' where id = $1`, [d.id])).ok, false, 'resolution required');
+    await q(`update defects set status = 'resolved', resolution = 'Fixed in S1-11' where id = $1`, [d.id]);
+    assert.equal((await q.savepoint(`update releases set status = 'released', released_at = now(), deployment_verified_by = $2, deployment_verified_at = now() where id = $1`, [rel.id, USERS.founder])).ok, true);
   });
 });

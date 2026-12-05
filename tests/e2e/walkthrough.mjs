@@ -11,6 +11,12 @@ const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome'
 const results = [];
 const step = async (name, fn) => { try { await fn(); results.push(['PASS', name]); } catch (e) { results.push(['FAIL', name, e.message.split('\n')[0]]); } };
 
+async function expectCount(locator, n, ms = 20000) {
+  const end = Date.now() + ms;
+  while (Date.now() < end) { if ((await locator.count()) === n) return; await new Promise(r => setTimeout(r, 200)); }
+  throw new Error(`expected ${n}, still ${await locator.count()}`);
+}
+
 async function signIn(page, label, mfa) {
   await page.goto(`${base}/sign-in`);
   await page.getByText(label, { exact: true }).click();
@@ -32,7 +38,9 @@ await step('founder signs in with MFA and lands on Home', async () => {
 await step('backlog lists the full backlog with filters', async () => {
   await page.goto(`${base}/studio/products/SOS?view=list&status=`);
   const rows = await page.locator('tbody tr').count();
-  assert.ok(rows >= 200, `rows=${rows}`);
+  assert.ok(rows >= 140, `rows=${rows}`);
+  await page.goto(`${base}/studio/products/SOS?view=list&status=&kind=draft&release=0.1.0`);
+  assert.equal(await page.locator('tbody tr').count(), 0, 'S1 has no drafts: every S1 task is executable');
   await page.goto(`${base}/studio/products/SOS`);
   await page.getByText('Requirements coverage').waitFor();
   await page.screenshot({ path: `${shots}/02-product-overview.png`, fullPage: true });
@@ -46,21 +54,30 @@ await step('Available Time recommends work that fits and skips blocked work', as
   await page.getByText('Recommended next action').waitFor();
   const hero = await page.locator('[data-cell], section.cell').filter({ hasText: 'Recommended next action' }).first().innerText();
   assert.ok(!/S1-17/.test(hero), 'blocked task offered');
-  await page.getByRole('button', { name: 'Propose provisional estimates' }).click();
-  await page.getByText(/Proposed provisional estimates for \d+ tasks/).waitFor();
-  assert.match(page.url(), /m=30/, 'keeps the chosen time');
+  const propose = page.getByRole('button', { name: 'Propose provisional estimates' });
+  if (await propose.count()) {
+    await propose.click();
+    await page.getByText(/Proposed provisional estimates for \d+ tasks|Every eligible task already has an estimate/).waitFor();
+    assert.match(page.url(), /m=30/, 'keeps the chosen time');
+  }
   await page.screenshot({ path: `${shots}/03-available-time.png`, fullPage: true });
 });
 
-await step('task detail: evidence, verification and founder acceptance', async () => {
+await step('task detail: evidence, verification, criteria and founder acceptance', async () => {
   await page.goto(`${base}/studio/products/SOS/tasks/S1-01`);
   await page.getByText('Add evidence').click();
-  await page.getByLabel('Summary').fill('Spec committed verbatim; backlog generator coverage check passed (1,421 requirements, 201 tasks).');
+  await page.getByLabel('Summary').fill('Spec committed verbatim; backlog generator traces every requirement to a task.');
   await page.getByLabel('Link').first().fill('https://github.com/natethomasltd-cloud/studio-os');
   await page.locator('form:has([aria-label="Summary"])').getByRole('button', { name: 'Add', exact: true }).click();
   await page.getByText('Evidence added').waitFor();
   await page.getByRole('button', { name: 'Verify' }).first().click();
   await page.getByText('Evidence verified').waitFor();
+  assert.equal(await page.getByRole('button', { name: 'Accept', exact: true }).count(), 0, 'accept hidden while criteria are open');
+  const met = page.getByRole('button', { name: 'Met', exact: true });
+  for (let left = await met.count(); left > 0; left--) {
+    await met.first().click();
+    await expectCount(met, left - 1);
+  }
   await page.screenshot({ path: `${shots}/04-task-detail.png`, fullPage: true });
   await page.getByRole('button', { name: 'Accept', exact: true }).click();
   await page.getByText('Accepted', { exact: true }).first().waitFor();
@@ -88,6 +105,21 @@ await step('generate an assignment with chosen context, then paste a result', as
   await page.getByText('Result saved as unverified evidence').waitFor();
   await page.goto(`${base}/studio/products/SOS/tasks/S1-12`);
   await page.getByText('Built the Available Time page. Tests: 23 passing.').waitFor();
+});
+
+await step('report a defect against a task, then resolve it', async () => {
+  await page.goto(`${base}/studio/products/SOS/tasks/S1-12`);
+  await page.getByText('Report defect').click();
+  await page.getByLabel('Defect title').fill('Recommendation list ignores a 15-minute window');
+  await page.getByLabel('Expected', { exact: true }).fill('Short tasks offered');
+  await page.getByLabel('Actual', { exact: true }).fill('Empty list');
+  await page.getByRole('button', { name: 'Report', exact: true }).click();
+  await page.getByText(/DEF-\d{3} reported/).waitFor();
+  await page.getByRole('button', { name: 'Resolved', exact: true }).click();
+  await page.getByText(/needs a resolution/).waitFor();
+  await page.getByLabel('Resolution').fill('Duplicate of a seed estimate gap; fixed by confirming estimates');
+  await page.getByRole('button', { name: 'Resolved', exact: true }).click();
+  await page.getByText('Defect resolved').waitFor();
 });
 
 await step('secrets are refused in knowledge', async () => {

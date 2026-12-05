@@ -8,6 +8,9 @@ import type { Session } from './session';
 const globalForPool = globalThis as unknown as { __sosPool?: pg.Pool };
 const pool = globalForPool.__sosPool ?? new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 10 });
 if (process.env.NODE_ENV !== 'production') globalForPool.__sosPool = pool;
+// An idle connection dropped by the server (restart, failover, idle timeout) must not take the process down.
+// The pool discards the client; the next query opens a fresh one.
+if (!pool.listenerCount('error')) pool.on('error', (e) => console.error('database pool: idle client error:', e.message));
 
 export type Query = <T = Record<string, unknown>>(sql: string, params?: unknown[]) => Promise<T[]>;
 

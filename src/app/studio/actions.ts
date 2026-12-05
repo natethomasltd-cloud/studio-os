@@ -275,3 +275,67 @@ export async function updateBranding(form: FormData) {
     return 'Branding saved';
   });
 }
+
+// ---------- Work taxonomy: criteria, refinement, defects ----------
+
+export async function addCriterion(form: FormData) {
+  await act(form, async (q) => {
+    const t = await taskByRef(q, form);
+    const statement = str(form, 'statement');
+    if (!statement) throw new Error('Write the criterion');
+    await q(`insert into acceptance_criteria (workspace_id, task_id, position, statement)
+      select $1, $2, coalesce(max(position), 0) + 1, $3 from acceptance_criteria where task_id = $2`, [t.workspace_id, t.id, statement]);
+    return 'Criterion added';
+  });
+}
+
+export async function decideCriterion(form: FormData) {
+  await act(form, async (q) => {
+    const t = await taskByRef(q, form);
+    const status = str(form, 'status');
+    if (!['met', 'not_met', 'open'].includes(status ?? '')) throw new Error('Pick met, not met or open');
+    const evidence = status === 'met' ? str(form, 'evidence_id') : null;
+    if (status === 'met' && !evidence) throw new Error('Pick the verified evidence that shows this criterion is met');
+    await q(`update acceptance_criteria set status = $3::criterion_status, evidence_id = $4 where id = $1 and task_id = $2`, [str(form, 'id'), t.id, status, evidence]);
+    return status === 'met' ? 'Criterion met' : 'Criterion updated';
+  });
+}
+
+// A draft becomes executable once it has acceptance criteria and an estimate.
+export async function refineTask(form: FormData) {
+  await act(form, async (q) => {
+    const t = await taskByRef(q, form);
+    const [c] = await q<{ crit: number; est: number | null; prov: boolean }>(`select (select count(*)::int from acceptance_criteria where task_id = t.id) crit, t.est_founder_minutes est, t.estimate_provisional prov from tasks t where t.id = $1`, [t.id]);
+    if (!c.crit) throw new Error('Add at least one acceptance criterion first');
+    if (c.est == null || c.prov) throw new Error('Set and confirm an estimate first');
+    await q(`update tasks set needs_refinement = false where id = $1`, [t.id]);
+    return 'Refined. This task can now be worked on';
+  });
+}
+
+export async function reportDefect(form: FormData) {
+  await act(form, async (q) => {
+    const t = str(form, 'ref') ? await taskByRef(q, form) : null;
+    const [ws] = await q<{ id: string }>(`select id from workspaces where key = $1`, [str(form, 'ws')]);
+    if (!ws) throw new Error('Product not found');
+    const title = str(form, 'title');
+    if (!title) throw new Error('Name the defect');
+    for (const k of ['steps', 'expected', 'actual']) { const s = findSecrets(str(form, k) ?? ''); if (s.length) throw new Error(`That looks like it contains ${s.join(', ')}. Remove it and try again.`); }
+    const [d] = await q<{ ref: string }>(`insert into defects (workspace_id, ref, title, severity, steps, expected, actual, found_in_task_id, found_in_release_id)
+      values ($1, '', $2, $3::defect_severity, $4, $5, $6, $7, (select target_release_id from tasks where id = $7)) returning ref`,
+      [ws.id, title, str(form, 'severity') ?? 'medium', str(form, 'steps'), str(form, 'expected'), str(form, 'actual'), t?.id ?? null]);
+    return `${d.ref} reported`;
+  });
+}
+
+export async function updateDefect(form: FormData) {
+  await act(form, async (q) => {
+    const status = str(form, 'status');
+    if ((status === 'resolved' || status === 'wont_fix') && !str(form, 'resolution')) {
+      const [d] = await q<{ resolution: string | null }>(`select resolution from defects where id = $1`, [str(form, 'id')]);
+      if (!d?.resolution) throw new Error('Closing a defect needs a resolution: say what fixed it or why it stays');
+    }
+    await q(`update defects set status = $2::defect_status, resolution = coalesce($3, resolution) where id = $1`, [str(form, 'id'), status, str(form, 'resolution')]);
+    return status === 'resolved' ? 'Defect resolved' : 'Defect updated';
+  });
+}
