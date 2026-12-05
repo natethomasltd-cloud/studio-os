@@ -16,7 +16,7 @@ export function DownloadButton({ text, filename, label, type = 'text/markdown' }
     <button type="button" onClick={() => {
       const url = URL.createObjectURL(new Blob([text], { type }));
       const a = document.createElement('a'); a.href = url; a.download = filename; a.click(); URL.revokeObjectURL(url);
-    }} className="inline-flex h-9 items-center rounded-md border border-line-strong bg-surface px-3.5 text-sm font-medium hover:bg-surface-2">
+    }} className="inline-flex h-9 items-center rounded-md border border-line-strong bg-surface-3 px-3.5 text-sm font-medium hover:border-accent/60">
       {label}
     </button>
   );

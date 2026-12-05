@@ -11,7 +11,12 @@ import { buildAssignment, findSecrets } from '@/lib/assignment';
 const str = (f: FormData, k: string) => { const v = f.get(k); return v === null ? null : String(v).trim() || null; };
 const int = (f: FormData, k: string) => { const v = str(f, k); if (v === null) return null; const n = Number(v); if (!Number.isInteger(n) || n < 0) throw new Error(`${k.replace(/_/g, ' ')} must be a whole number`); return n; };
 const back = (f: FormData) => { const b = str(f, 'back') ?? '/studio'; return b.startsWith('/studio') ? b : '/studio'; };
-const withMsg = (path: string, key: 'ok' | 'err', msg: string) => `${path.split('?')[0]}?${key}=${encodeURIComponent(msg)}`;
+const withMsg = (path: string, key: 'ok' | 'err', msg: string) => {
+  const [p, qs] = path.split('?');
+  const params = new URLSearchParams(qs ?? '');
+  params.delete('ok'); params.delete('err'); params.set(key, msg);
+  return `${p}?${params.toString()}`;
+};
 
 async function act(form: FormData, fn: (q: Query) => Promise<string | void>, to?: (result: string | void) => string) {
   const path = back(form);
@@ -46,21 +51,50 @@ export async function createTask(form: FormData) {
   }, (ref) => `/studio/products/${str(form, 'ws')}/tasks/${ref}?ok=${encodeURIComponent('Task created')}`);
 }
 
+// Saves only the fields the submitting form contains, so each cell on the task page can edit its own part.
+const TEXT_FIELDS = ['title', 'module', 'description', 'business_justification', 'acceptance_criteria', 'implementation_notes', 'security_notes'] as const;
+const INT_FIELDS = ['priority', 'business_impact', 'est_engineering_minutes', 'est_founder_minutes', 'actual_engineering_minutes', 'actual_founder_minutes'] as const;
+
 export async function updateTask(form: FormData) {
   await act(form, async (q) => {
     const t = await taskByRef(q, form);
-    const priority = int(form, 'priority'); const impact = int(form, 'business_impact');
-    if (priority !== null && (priority < 1 || priority > 3)) throw new Error('Priority is 1, 2 or 3');
-    if (impact !== null && (impact < 1 || impact > 5)) throw new Error('Business impact is 1 to 5');
-    await q(`update tasks set title = coalesce($2, title), module = $3, priority = coalesce($4, priority), business_impact = coalesce($5, business_impact),
-        description = $6, business_justification = $7, acceptance_criteria = $8, implementation_notes = $9, security_notes = $10,
-        est_engineering_minutes = $11, est_founder_minutes = $12, actual_engineering_minutes = $13, actual_founder_minutes = $14,
-        target_release_id = $15, security_critical = $16 where id = $1`,
-      [t.id, str(form, 'title'), str(form, 'module'), priority, impact, str(form, 'description'), str(form, 'business_justification'),
-        str(form, 'acceptance_criteria'), str(form, 'implementation_notes'), str(form, 'security_notes'),
-        int(form, 'est_engineering_minutes'), int(form, 'est_founder_minutes'), int(form, 'actual_engineering_minutes'), int(form, 'actual_founder_minutes'),
-        str(form, 'target_release_id'), form.get('security_critical') === 'on']);
-    return 'Task saved';
+    const sets: string[] = []; const params: unknown[] = [t.id];
+    const put = (col: string, v: unknown) => { params.push(v); sets.push(`${col} = $${params.length}`); };
+    for (const f of TEXT_FIELDS) if (form.has(f)) {
+      const v = str(form, f);
+      if (f === 'title' && !v) throw new Error('A task needs a title');
+      put(f, v);
+    }
+    for (const f of INT_FIELDS) if (form.has(f)) {
+      const v = int(form, f);
+      if (f === 'priority' && v !== null && (v < 1 || v > 3)) throw new Error('Priority is 1, 2 or 3');
+      if (f === 'business_impact' && v !== null && (v < 1 || v > 5)) throw new Error('Business impact is 1 to 5');
+      if ((f === 'priority' || f === 'business_impact') && v === null) continue;
+      put(f, v);
+    }
+    if (form.has('est_founder_minutes') || form.has('est_engineering_minutes')) sets.push('estimate_provisional = false');
+    if (form.has('target_release_id')) put('target_release_id', str(form, 'target_release_id'));
+    if (form.has('security_present')) put('security_critical', form.get('security_critical') === 'on');
+    if (!sets.length) return 'Nothing to save';
+    await q(`update tasks set ${sets.join(', ')} where id = $1`, params);
+    return 'Saved';
+  });
+}
+
+export async function proposeEstimates(form: FormData) {
+  await act(form, async (q) => {
+    const [w] = await q<{ id: string }>(`select id from workspaces where key = $1`, [str(form, 'ws')]);
+    if (!w) throw new Error('Product not found');
+    const [{ n }] = await q<{ n: number }>(`select propose_estimates($1) n`, [w.id]);
+    return n ? `Proposed provisional estimates for ${n} tasks. They're flagged until you confirm or correct them.` : 'Every eligible task already has an estimate';
+  });
+}
+
+export async function confirmEstimate(form: FormData) {
+  await act(form, async (q) => {
+    const t = await taskByRef(q, form);
+    await q(`update tasks set estimate_provisional = false where id = $1`, [t.id]);
+    return 'Estimate confirmed';
   });
 }
 

@@ -393,3 +393,50 @@ Long-term vision: native OpenAI and Anthropic integration inside the Command Cen
 12. AI cost tracking and budget enforcement.
 
 The first release keeps manual prompt export and result submission. No paid API service is provisioned without founder approval.
+
+## AMD-FA-004 — Modular visual workspace
+
+Studio OS presents information as a modular, bento-grid workspace with progressive disclosure. Tables remain for detailed data management but are not the primary experience. The underlying architecture, security policies, business logic and tests are unchanged.
+
+### Visual language
+
+- Command Center dark by default: navigation #101720, workspace #151C25, surfaces #202A36, borders #303D4C, accent #739AC1, primary text #F1F5F9, secondary text #9DAEBF.
+- Client Portal light by default: navigation #FFFFFF, workspace #F3F5F8, surfaces #FFFFFF, borders #E0E6EC, accent #416D98, primary text #203B56, secondary text #68798A.
+- Inter for primary typography; Manrope for display typography.
+- Lucide iconography, restrained radii, subtle borders, minimal shadows.
+- No excessive gradients, glassmorphism, neon accents or oversized decoration; a visual identity independent of Vigilem Systems.
+
+### Component library
+
+- Metric cells.
+- Product cards.
+- Project cards.
+- Action center cells.
+- Progress rings.
+- Progress bars.
+- Release timelines.
+- Milestone trackers.
+- Dependency visualizations.
+- Status distribution charts.
+- Activity feeds.
+- Approval queues.
+- Agent status cards.
+- Financial summary cells.
+- Calendar and upcoming event cells.
+- Document and knowledge cards.
+- Quick-action panels.
+- Expandable detail panels.
+- Empty states.
+- Blocker and exception indicators.
+
+### Screens
+
+- Command Center cells: active products and releases, development progress, requirements and backlog summaries, founder action center, Available Time, blocked work, upcoming milestones, recent activity, AI and assignment activity; reserved space for future commercial cells without fabricated data.
+- Product Development workspace: product identity, current release, progress, module cards, requirements coverage, review and testing status, dependencies, release roadmap, recent activity, recommended next actions; card, board and list views.
+- Task detail as a visual workspace with contextual editing per cell.
+- Available Time as a signature feature: prominent time selection, a recommended next action with its reasons, impact, founder and engineering time, dependencies and what it unblocks.
+- Propose provisional time estimates in bulk, clearly identified as provisional and correctable by the founder.
+- Assignment builder with recipient cards, context-selection cells, preview, revision history, export and evidence submission, prepared for future native AI integration.
+- Knowledge Core as a categorized visual library with search and filtering.
+- Responsive desktop and mobile layouts.
+- Dashboard layouts designed so future customization, cell rearrangement and per-user workspace preferences need no architectural rework. Full drag-and-drop customization is not required yet.

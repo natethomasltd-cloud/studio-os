@@ -1,3 +1,6 @@
+import { Rocket, Sparkles, ListChecks, GitBranch, Clock3, FileCheck2, Eye } from 'lucide-react';
+import { Bento, Cell, Metric, Ring, Legend, Bar, StackedBar, ReleaseTrack, DependencyFlow, ActionQueue, ActivityFeed, Gate, Impact, TimeSplit, Pill } from '@/components/cells';
+import { TimeTiles } from '@/components/time-tiles';
 import { PageHeader, Panel, Button, Badge, StatusBadge, Notice, Field, Input, Select, Textarea, EmptyState, Table, Th, Td, PriorityMark, Minutes, STATUS_LABEL } from '@/components/ui';
 
 export const metadata = { title: 'Component gallery' };
@@ -13,7 +16,22 @@ export default function Gallery() {
       <PageHeader title="Component gallery" eyebrow="Design system">
         Every building block in one place. Check it in light and dark mode (your system setting) and on your phone. This page is what you approve for S1-07.
       </PageHeader>
-      <div className="space-y-6 p-6 lg:p-8">
+      <div className="space-y-6 px-3 py-2 lg:px-6">
+        <p className="px-1 text-xs text-faint">Cells below use example values so every state is visible. Dashboards use only real data.</p>
+        <Bento>
+          <Cell span={{ md: 2, xl: 3 }} icon={Rocket} title="Metric cell"><Metric value="17" label="Waiting on your review" sub="Review and testing" /></Cell>
+          <Cell span={{ md: 4, xl: 5 }} icon={Sparkles} title="Ring and legend">
+            <div className="flex items-center gap-5"><Ring size={110} stroke={10} label="Example distribution" segments={[{ label: 'Accepted', value: 4, color: 'var(--ok)' }, { label: 'Review', value: 9, color: 'var(--warn)' }, { label: 'Not started', value: 6, color: 'var(--surface-3)' }]} center={<span className="font-display text-xl font-semibold">9</span>} />
+              <div className="flex-1"><Legend total={19} segments={[{ label: 'Accepted', value: 4, color: 'var(--ok)' }, { label: 'Review', value: 9, color: 'var(--warn)' }, { label: 'Not started', value: 6, color: 'var(--surface-3)' }]} /></div></div>
+          </Cell>
+          <Cell span={{ md: 6, xl: 4 }} icon={Clock3} title="Time tiles"><TimeTiles base="/studio/products/SOS/available-time" compact selected={30} /><div className="mt-3"><TimeSplit founder={15} engineering={120} provisional /></div></Cell>
+          <Cell span={{ md: 6, xl: 7 }} icon={Rocket} title="Release track"><ReleaseTrack current="S1" stops={[{ key: 'S1', label: 'Self-hosting', sub: '', done: 6, total: 19, status: 'planned' }, { key: 'R1', label: 'Win', sub: '30 tasks', done: 0, total: 0, status: 'planned' }, { key: 'R2', label: 'Sell', sub: '25 tasks', done: 0, total: 0, status: 'planned' }, { key: 'R3', label: 'Build', sub: '', done: 0, total: 0, status: 'planned' }, { key: 'R4', label: 'Keep', sub: '', done: 0, total: 0, status: 'planned' }]} /></Cell>
+          <Cell span={{ md: 6, xl: 5 }} icon={ListChecks} title="Gate and impact"><Gate items={[{ label: 'Verified evidence', met: true }, { label: 'Founder acceptance', met: false, hint: 'Only the founder can accept' }]} /><div className="mt-3 flex items-center gap-3 text-xs text-muted">Business impact <Impact value={4} /></div><div className="mt-3 space-y-2"><Bar value={6} max={19} tone="ok" label="Example" /><StackedBar label="Example" segments={[{ label: 'a', value: 4, color: 'var(--ok)' }, { label: 'b', value: 9, color: 'var(--warn)' }, { label: 'c', value: 6, color: 'var(--surface-3)' }]} /></div></Cell>
+          <Cell span={{ md: 6, xl: 7 }} icon={GitBranch} title="Dependency flow"><DependencyFlow before={[{ ref: 'S1-11', title: 'Task detail', status: 'review', href: '#' }]} self={{ ref: 'S1-12', title: 'Available Time' }} after={[{ ref: 'S1-19', title: 'Founder walkthrough', status: 'backlog', href: '#' }]} /></Cell>
+          <Cell span={{ md: 3, xl: 5 }} icon={FileCheck2} title="Action queue"><ActionQueue empty="Nothing waiting." items={[{ key: 'a', icon: Eye, title: 'S1-10 Backlog view', meta: '1 report to verify, then accept', href: '#', cta: 'Review', tone: 'warn' }]} /></Cell>
+          <Cell span={{ md: 3, xl: 12 }} title="Pills and feed"><div className="flex flex-wrap gap-1.5"><Pill tone="accent">Top priority</Pill><Pill tone="warn">Provisional</Pill><Pill tone="ok">Verified</Pill><Pill tone="danger">Security-critical</Pill><Pill tone="info">Draft waiting</Pill><Pill>Manual</Pill></div>
+            <div className="mt-4"><ActivityFeed items={[{ key: '1', when: '2 min ago', text: 'Founder moved S1-01 to Accepted', tone: 'var(--ok)' }, { key: '2', when: '5 min ago', text: 'Agent result added to S1-12', tone: 'var(--info)' }]} /></div></Cell>
+        </Bento>
         <Panel title="Type">
           <div className="space-y-2">
             <div className="text-2xl font-semibold tracking-tight">Page metric · 2xl semibold</div>

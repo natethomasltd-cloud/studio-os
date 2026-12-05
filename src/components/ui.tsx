@@ -9,9 +9,9 @@ type ButtonKind = 'primary' | 'secondary' | 'ghost' | 'danger';
 const buttonBase = 'inline-flex items-center justify-center gap-1.5 rounded-md text-sm font-medium h-9 px-3.5 transition-colors disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap';
 const buttonKinds: Record<ButtonKind, string> = {
   primary: 'bg-accent text-accent-fg hover:bg-accent-hover',
-  secondary: 'bg-surface border border-line-strong text-ink hover:bg-surface-2',
+  secondary: 'bg-surface-3 border border-line-strong text-ink hover:border-accent/60',
   ghost: 'text-muted hover:text-ink hover:bg-surface-2',
-  danger: 'bg-surface border border-line-strong text-danger hover:bg-danger-soft',
+  danger: 'bg-transparent border border-danger/40 text-danger hover:bg-danger-soft',
 };
 
 export function Button({ kind = 'secondary', className, ...p }: ComponentProps<'button'> & { kind?: ButtonKind }) {
@@ -53,11 +53,11 @@ export function PriorityMark({ p }: { p: number }) {
 
 export function PageHeader({ title, eyebrow, actions, children }: { title: string; eyebrow?: ReactNode; actions?: ReactNode; children?: ReactNode }) {
   return (
-    <header className="border-b border-line bg-surface px-6 py-5 lg:px-8">
+    <header className="px-5 pt-6 pb-2 lg:px-8 lg:pt-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          {eyebrow && <div className="mb-1 text-xs font-medium text-muted">{eyebrow}</div>}
-          <h1 className="text-xl font-semibold tracking-tight text-ink">{title}</h1>
+          {eyebrow && <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">{eyebrow}</div>}
+          <h1 className="font-display text-[26px] font-semibold leading-tight tracking-[-0.01em] text-ink">{title}</h1>
           {children && <div className="mt-1.5 max-w-3xl text-sm text-muted">{children}</div>}
         </div>
         {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
@@ -68,7 +68,7 @@ export function PageHeader({ title, eyebrow, actions, children }: { title: strin
 
 export function Panel({ title, actions, children, className, padded = true }: { title?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string; padded?: boolean }) {
   return (
-    <section className={cx('rounded-lg border border-line bg-surface', className)}>
+    <section className={cx('cell', className)}>
       {(title || actions) && (
         <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-2.5">
           <h2 className="text-[13px] font-semibold text-ink">{title}</h2>
@@ -95,7 +95,7 @@ export function Notice({ tone = 'info', children }: { tone?: 'info' | 'warn' | '
   return <div role={tone === 'danger' ? 'alert' : 'status'} className={cx('rounded-md border px-3.5 py-2.5 text-sm', t)}>{children}</div>;
 }
 
-const inputBase = 'w-full rounded-md border border-line-strong bg-surface px-3 text-sm text-ink placeholder:text-faint focus:border-accent focus:outline-none focus:ring-2 focus:ring-[var(--ring)]';
+const inputBase = 'w-full rounded-md border border-line-strong bg-surface-2 px-3 text-sm text-ink placeholder:text-faint focus:border-accent focus:outline-none focus:ring-2 focus:ring-[var(--ring)]';
 export function Input({ className, ...p }: ComponentProps<'input'>) {
   return <input className={cx(inputBase, 'h-9', className)} {...p} />;
 }
@@ -116,10 +116,10 @@ export function Field({ label, hint, children, htmlFor }: { label: string; hint?
 }
 
 export function Table({ children }: { children: ReactNode }) {
-  return <div className="overflow-x-auto"><table className="w-full border-collapse text-sm">{children}</table></div>;
+  return <div className="overflow-x-auto"><table className="w-full border-collapse text-[13px]">{children}</table></div>;
 }
 export function Th({ children, className }: { children?: ReactNode; className?: string }) {
-  return <th className={cx('border-b border-line bg-surface-2 px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-wide text-muted', className)}>{children}</th>;
+  return <th className={cx('border-b border-line px-3 py-2.5 text-left text-[11px] font-semibold uppercase tracking-[0.06em] text-faint', className)}>{children}</th>;
 }
 export function Td({ children, className }: { children?: ReactNode; className?: string }) {
   return <td className={cx('border-b border-line px-3 py-2 align-top', className)}>{children}</td>;

@@ -311,6 +311,23 @@
       ]
     },
     {
+      "ref": "S1-20",
+      "module": "Design system",
+      "title": "Modular visual workspace: bento cells, dark Command Center, signature Available Time",
+      "eng": 600,
+      "founder": 45,
+      "status": "review",
+      "deps": [
+        "S1-07"
+      ],
+      "security": false,
+      "acceptance": "Command Center, product workspace (overview, board, list), task workspace, Available Time, assignment builder and Knowledge library use the bento cell library on real data only. Provisional estimates can be proposed in bulk and are flagged. Works on desktop and phone. All existing tests still pass.",
+      "sources": "AMD-FA-004",
+      "evidence": [
+        "Redesign built on the existing schema and actions. npm run test:db: 24 of 24 pass (adds provisional-estimate test). scripts/e2e.sh: 13 of 13 browser steps pass, with screenshots of every redesigned screen on desktop and phone."
+      ]
+    },
+    {
       "ref": "S1-19",
       "module": "Product Development",
       "title": "Founder walkthrough and acceptance of S1",
@@ -324,7 +341,8 @@
         "S1-13",
         "S1-14",
         "S1-15",
-        "S1-16"
+        "S1-16",
+        "S1-20"
       ],
       "security": false,
       "acceptance": "Founder runs the S1 checklist on a preview link and records acceptance per task.",

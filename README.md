@@ -18,8 +18,8 @@ npm run dev                         # http://localhost:3000, sign in as a synthe
 ## Checks
 
 ```bash
-npm run test:db                     # 23 policy and integrity tests against a fresh studio_test database
-node tests/e2e/walkthrough.mjs http://localhost:3000   # browser walkthrough, needs Chrome and a running dev server
+npm run test:db                     # 24 policy and integrity tests against a fresh studio_test database
+scripts/e2e.sh http://localhost:3000   # resets dev data, then the browser walkthrough (needs Chrome and a running dev server)
 npm run typecheck && npm run build
 ```
 

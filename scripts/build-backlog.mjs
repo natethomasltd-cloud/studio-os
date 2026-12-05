@@ -45,6 +45,7 @@ const SECTION_MAP = {
   'AMD-OW-004': ['Security', 'S1', 1], 'AMD-OW-005': ['Finance', 'R2', 2], 'AMD-OW-006': ['Design system', 'S1', 1],
   'AMD-OW-007': ['Commercial', 'R2', 2], 'AMD-OW-008': ['Platform', 'S1', 2], 'AMD-FD-001': ['Decisions', 'PRINCIPLE', 1],
   'AMD-FA-001': ['Product Development', 'S1', 1], 'AMD-FA-002': ['Knowledge Core', 'S1', 1], 'AMD-FA-003': ['Intelligence workspace', 'LATER', 3],
+  'AMD-FA-004': ['Design system', 'S1', 1],
 };
 
 // Group-level overrides, matched against "<section key>|<group label>" (case-insensitive substring).
@@ -57,6 +58,7 @@ const GROUP_OVERRIDES = [
   ['AMD-FA-002|AI integration architecture', { release: 'LATER', priority: 3 }],
   ['AMD-FA-002|Security', { release: 'S1', priority: 1 }],
   ['AMD-FA-003|Backlog items', { release: 'LATER', priority: 2 }],
+  ['AMD-FA-004|Component library', { release: 'S1', priority: 2 }],
 ];
 
 // Individual supplementary items already planned inside the first release or a lifecycle release.

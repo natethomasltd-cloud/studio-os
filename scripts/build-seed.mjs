@@ -52,7 +52,7 @@ from _ws w on conflict do nothing;`);
   for (const t of plan.tasks) {
     out.push(`insert into tasks (workspace_id, ref, module, title, source_section, priority, business_impact, status, blocked_reason, est_engineering_minutes, est_founder_minutes, acceptance_criteria, security_critical, target_release_id, description)
 select w.id, ${q(t.ref)}, ${q(t.module)}, ${q(t.title)}, ${q(t.sources)}, 1, 5, ${q(t.status)}, ${q(t.blocked ?? null)}, ${t.eng}, ${t.founder}, ${q(t.acceptance)}, ${t.security},
-  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), ${q('S1 build plan task.')}
+  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), ${q(t.description ?? `Part of S1, the self-hosting release: ${t.title.charAt(0).toLowerCase() + t.title.slice(1)}. Built from ${t.sources}.`)}
 from _ws w on conflict do nothing;`);
   }
   for (const t of plan.tasks) for (const d of t.deps) {

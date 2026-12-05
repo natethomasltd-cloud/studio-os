@@ -200,3 +200,22 @@ test('Available Time recommends only ready, unblocked work that fits the founder
     assert.ok(!big.includes('S1-19'), 'walkthrough waits on its dependencies');
   });
 });
+
+test('provisional estimates fill only empty estimates, are flagged, and only founder or admin can propose', async () => {
+  const sos = await sosId();
+  await as('founder', async (q) => {
+    const [before] = await q(`select est_founder_minutes f from tasks where workspace_id = $1 and ref = 'S1-12'`, [sos]);
+    const [{ n }] = await q(`select propose_estimates($1) n`, [sos]);
+    assert.ok(n > 50, `estimated ${n}`);
+    const [after] = await q(`select est_founder_minutes f, estimate_provisional p from tasks where workspace_id = $1 and ref = 'S1-12'`, [sos]);
+    assert.equal(after.f, before.f, 'existing estimate untouched'); assert.equal(after.p, false);
+    const [later] = await q(`select count(*)::int n from tasks t join releases r on r.id = t.target_release_id where t.workspace_id = $1 and r.version = 'later' and t.estimate_provisional`, [sos]);
+    assert.equal(later.n, 0, 'Later work is not estimated');
+    const [prov] = await q(`select count(*)::int n from recommend_tasks($1, 240, 50) where estimate_provisional`, [sos]);
+    assert.ok(prov.n > 0, 'provisional work is recommendable and flagged');
+  });
+  await as('contractor', async (q) => {
+    const r = await q.savepoint(`select propose_estimates($1)`, [sos]);
+    assert.equal(r.ok, false);
+  });
+});

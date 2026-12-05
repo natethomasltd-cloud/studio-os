@@ -24,44 +24,54 @@ const page = await ctx.newPage();
 
 await step('founder signs in with MFA and lands on Home', async () => {
   await signIn(page, 'Founder', true);
-  await page.getByRole('heading', { name: /Morning brief/ }).waitFor();
+  await page.getByRole('heading', { name: /Good to see you/ }).waitFor();
+  await page.getByText('Action center').waitFor();
   await page.screenshot({ path: `${shots}/01-home.png`, fullPage: true });
 });
 
 await step('backlog lists the full backlog with filters', async () => {
-  await page.goto(`${base}/studio/products/SOS?status=`);
+  await page.goto(`${base}/studio/products/SOS?view=list&status=`);
   const rows = await page.locator('tbody tr').count();
   assert.ok(rows >= 200, `rows=${rows}`);
-  await page.screenshot({ path: `${shots}/02-backlog.png` });
-  await page.goto(`${base}/studio/products/SOS?release=0.1.0&status=`);
-  assert.equal(await page.locator('tbody tr').count(), 19 + (await page.locator('tbody tr:has-text("DEV-")').count()));
+  await page.goto(`${base}/studio/products/SOS`);
+  await page.getByText('Requirements coverage').waitFor();
+  await page.screenshot({ path: `${shots}/02-product-overview.png`, fullPage: true });
+  await page.goto(`${base}/studio/products/SOS?view=board&release=0.1.0`);
+  assert.ok((await page.locator('section[aria-label] a.cell').count()) >= 19, 'S1 board shows its tasks');
+  await page.screenshot({ path: `${shots}/02b-board.png` });
 });
 
 await step('Available Time recommends work that fits and skips blocked work', async () => {
   await page.goto(`${base}/studio/products/SOS/available-time?m=30`);
-  await page.getByText('Best fit').waitFor();
-  const text = await page.locator('main').innerText();
-  assert.ok(!/S1-17[\s\S]{0,80}Generate assignment/.test(text), 'blocked task offered');
+  await page.getByText('Recommended next action').waitFor();
+  const hero = await page.locator('[data-cell], section.cell').filter({ hasText: 'Recommended next action' }).first().innerText();
+  assert.ok(!/S1-17/.test(hero), 'blocked task offered');
+  await page.getByRole('button', { name: 'Propose provisional estimates' }).click();
+  await page.getByText(/Proposed provisional estimates for \d+ tasks/).waitFor();
+  assert.match(page.url(), /m=30/, 'keeps the chosen time');
   await page.screenshot({ path: `${shots}/03-available-time.png`, fullPage: true });
 });
 
 await step('task detail: evidence, verification and founder acceptance', async () => {
   await page.goto(`${base}/studio/products/SOS/tasks/S1-01`);
+  await page.getByText('Add evidence').click();
   await page.getByLabel('Summary').fill('Spec committed verbatim; backlog generator coverage check passed (1,421 requirements, 201 tasks).');
   await page.getByLabel('Link').first().fill('https://github.com/natethomasltd-cloud/studio-os');
-  await page.getByRole('button', { name: 'Add', exact: true }).first().click();
+  await page.locator('form:has([aria-label="Summary"])').getByRole('button', { name: 'Add', exact: true }).click();
   await page.getByText('Evidence added').waitFor();
   await page.getByRole('button', { name: 'Verify' }).first().click();
   await page.getByText('Evidence verified').waitFor();
   await page.screenshot({ path: `${shots}/04-task-detail.png`, fullPage: true });
-  await page.getByRole('button', { name: 'Accept task' }).click();
+  await page.getByRole('button', { name: 'Accept', exact: true }).click();
   await page.getByText('Accepted', { exact: true }).first().waitFor();
+  await page.goto(`${base}/studio`);
+  await page.getByText(/moved S1-01 to Accepted/).first().waitFor();
 });
 
 await step('a status rule violation shows in plain words', async () => {
   await page.goto(`${base}/studio/products/SOS/tasks/S1-05`);
-  await page.getByLabel('Status', { exact: true }).selectOption('deferred');
-  await page.getByRole('button', { name: 'Update status' }).click();
+  await page.getByLabel('Move to').selectOption('deferred');
+  await page.getByRole('button', { name: 'Move', exact: true }).click();
   await page.getByText('Security-critical tasks cannot be deferred').waitFor();
 });
 
@@ -98,6 +108,9 @@ await step('knowledge record: create draft, approve, see history', async () => {
   await page.getByRole('button', { name: /Approve revision 1/ }).click();
   await page.getByText(/Revision approved/).waitFor();
   await page.screenshot({ path: `${shots}/06-knowledge.png`, fullPage: true });
+  await page.goto(`${base}/studio/knowledge`);
+  await page.getByText('What the studio knows.').waitFor();
+  await page.screenshot({ path: `${shots}/06b-knowledge-library.png`, fullPage: true });
 });
 
 await step('branding is configuration', async () => {
@@ -124,6 +137,8 @@ await step('phone layout works', async () => {
   const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, storageState: await ctx.storageState() });
   const p = await phone.newPage();
   await p.goto(`${base}/studio/products/SOS/available-time?m=60`); await p.screenshot({ path: `${shots}/10-phone-available-time.png`, fullPage: true });
+  await p.goto(`${base}/studio`); await p.screenshot({ path: `${shots}/11-phone-command-center.png`, fullPage: true });
+  await p.goto(`${base}/studio/products/SOS/tasks/S1-12`); await p.screenshot({ path: `${shots}/12-phone-task.png`, fullPage: true });
   await phone.close();
 });
 

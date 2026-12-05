@@ -1428,6 +1428,40 @@ insert into requirements (workspace_id, ref, title, source_doc, source_line, sec
 insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-003.028', 'Agent execution monitoring', 'docs/AMENDMENTS.md', 391, 'AMD-FA-003', 'Backlog items (not in the first release)', 'item', false from _ws on conflict do nothing;
 insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-003.029', 'Structured action proposals and founder approvals', 'docs/AMENDMENTS.md', 392, 'AMD-FA-003', 'Backlog items (not in the first release)', 'item', false from _ws on conflict do nothing;
 insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-003.030', 'AI cost tracking and budget enforcement', 'docs/AMENDMENTS.md', 393, 'AMD-FA-003', 'Backlog items (not in the first release)', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.001', 'Command Center dark by default: navigation #101720, workspace #151C25, surfaces #202A36, borders #303D4C, accent #739AC1, primary text #F1F5F9, secondary text #9DAEBF', 'docs/AMENDMENTS.md', 403, 'AMD-FA-004', 'Visual language', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.002', 'Client Portal light by default: navigation #FFFFFF, workspace #F3F5F8, surfaces #FFFFFF, borders #E0E6EC, accent #416D98, primary text #203B56, secondary text #68798A', 'docs/AMENDMENTS.md', 404, 'AMD-FA-004', 'Visual language', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.003', 'Inter for primary typography; Manrope for display typography', 'docs/AMENDMENTS.md', 405, 'AMD-FA-004', 'Visual language', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.004', 'Lucide iconography, restrained radii, subtle borders, minimal shadows', 'docs/AMENDMENTS.md', 406, 'AMD-FA-004', 'Visual language', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.005', 'No excessive gradients, glassmorphism, neon accents or oversized decoration; a visual identity independent of Vigilem Systems', 'docs/AMENDMENTS.md', 407, 'AMD-FA-004', 'Visual language', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.006', 'Metric cells', 'docs/AMENDMENTS.md', 411, 'AMD-FA-004', 'Component library', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.007', 'Product cards', 'docs/AMENDMENTS.md', 412, 'AMD-FA-004', 'Component library', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.008', 'Project cards', 'docs/AMENDMENTS.md', 413, 'AMD-FA-004', 'Component library', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.009', 'Action center cells', 'docs/AMENDMENTS.md', 414, 'AMD-FA-004', 'Component library', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.010', 'Progress rings', 'docs/AMENDMENTS.md', 415, 'AMD-FA-004', 'Component library', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.011', 'Progress bars', 'docs/AMENDMENTS.md', 416, 'AMD-FA-004', 'Component library', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.012', 'Release timelines', 'docs/AMENDMENTS.md', 417, 'AMD-FA-004', 'Component library', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.013', 'Milestone trackers', 'docs/AMENDMENTS.md', 418, 'AMD-FA-004', 'Component library', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.014', 'Dependency visualizations', 'docs/AMENDMENTS.md', 419, 'AMD-FA-004', 'Component library', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.015', 'Status distribution charts', 'docs/AMENDMENTS.md', 420, 'AMD-FA-004', 'Component library', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.016', 'Activity feeds', 'docs/AMENDMENTS.md', 421, 'AMD-FA-004', 'Component library', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.017', 'Approval queues', 'docs/AMENDMENTS.md', 422, 'AMD-FA-004', 'Component library', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.018', 'Agent status cards', 'docs/AMENDMENTS.md', 423, 'AMD-FA-004', 'Component library', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.019', 'Financial summary cells', 'docs/AMENDMENTS.md', 424, 'AMD-FA-004', 'Component library', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.020', 'Calendar and upcoming event cells', 'docs/AMENDMENTS.md', 425, 'AMD-FA-004', 'Component library', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.021', 'Document and knowledge cards', 'docs/AMENDMENTS.md', 426, 'AMD-FA-004', 'Component library', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.022', 'Quick-action panels', 'docs/AMENDMENTS.md', 427, 'AMD-FA-004', 'Component library', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.023', 'Expandable detail panels', 'docs/AMENDMENTS.md', 428, 'AMD-FA-004', 'Component library', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.024', 'Empty states', 'docs/AMENDMENTS.md', 429, 'AMD-FA-004', 'Component library', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.025', 'Blocker and exception indicators', 'docs/AMENDMENTS.md', 430, 'AMD-FA-004', 'Component library', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.026', 'Command Center cells: active products and releases, development progress, requirements and backlog summaries, founder action center, Available Time, blocked work, upcoming milestones, recent activity, AI and assignment activity; reserved space for future commercial cells without fabricated data', 'docs/AMENDMENTS.md', 434, 'AMD-FA-004', 'Screens', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.027', 'Product Development workspace: product identity, current release, progress, module cards, requirements coverage, review and testing status, dependencies, release roadmap, recent activity, recommended next actions; card, board and list views', 'docs/AMENDMENTS.md', 435, 'AMD-FA-004', 'Screens', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.028', 'Task detail as a visual workspace with contextual editing per cell', 'docs/AMENDMENTS.md', 436, 'AMD-FA-004', 'Screens', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.029', 'Available Time as a signature feature: prominent time selection, a recommended next action with its reasons, impact, founder and engineering time, dependencies and what it unblocks', 'docs/AMENDMENTS.md', 437, 'AMD-FA-004', 'Screens', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.030', 'Propose provisional time estimates in bulk, clearly identified as provisional and correctable by the founder', 'docs/AMENDMENTS.md', 438, 'AMD-FA-004', 'Screens', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.031', 'Assignment builder with recipient cards, context-selection cells, preview, revision history, export and evidence submission, prepared for future native AI integration', 'docs/AMENDMENTS.md', 439, 'AMD-FA-004', 'Screens', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.032', 'Knowledge Core as a categorized visual library with search and filtering', 'docs/AMENDMENTS.md', 440, 'AMD-FA-004', 'Screens', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.033', 'Responsive desktop and mobile layouts', 'docs/AMENDMENTS.md', 441, 'AMD-FA-004', 'Screens', 'item', false from _ws on conflict do nothing;
+insert into requirements (workspace_id, ref, title, source_doc, source_line, section, grp, kind, security_critical) select id, 'AMD-FA-004.034', 'Dashboard layouts designed so future customization, cell rearrangement and per-user workspace preferences need no architectural rework. Full drag-and-drop customization is not required yet', 'docs/AMENDMENTS.md', 442, 'AMD-FA-004', 'Screens', 'item', false from _ws on conflict do nothing;
 insert into tasks (workspace_id, ref, module, title, source_section, priority, status, security_critical, source_key, target_release_id, description)
 select w.id, 'DEV-0001', 'Business model', 'Executive overview: rules', 'SPEC-1 Executive overview', 2, 'ready', false, '796440cc',
   null,
@@ -2634,81 +2668,103 @@ select w.id, 'DEV-0201', 'Intelligence workspace', 'Native AI Intelligence Works
   'Covers 12 requirement(s) from AMD-FA-003 Native AI Intelligence Workspace.'
 from _ws w on conflict do nothing;
 insert into task_requirements (workspace_id, task_id, requirement_id) select t.workspace_id, t.id, r.id from tasks t join requirements r on r.workspace_id = t.workspace_id where t.workspace_id = (select id from _ws) and t.ref = 'DEV-0201' and r.ref = any (array['AMD-FA-003.019','AMD-FA-003.020','AMD-FA-003.021','AMD-FA-003.022','AMD-FA-003.023','AMD-FA-003.024','AMD-FA-003.025','AMD-FA-003.026','AMD-FA-003.027','AMD-FA-003.028','AMD-FA-003.029','AMD-FA-003.030']) on conflict do nothing;
+insert into tasks (workspace_id, ref, module, title, source_section, priority, status, security_critical, source_key, target_release_id, description)
+select w.id, 'DEV-0202', 'Design system', 'Modular visual workspace: Visual language', 'AMD-FA-004 Modular visual workspace', 1, 'backlog', false, 'edaff245',
+  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'),
+  'Covers 5 requirement(s) from AMD-FA-004 Modular visual workspace.'
+from _ws w on conflict do nothing;
+insert into task_requirements (workspace_id, task_id, requirement_id) select t.workspace_id, t.id, r.id from tasks t join requirements r on r.workspace_id = t.workspace_id where t.workspace_id = (select id from _ws) and t.ref = 'DEV-0202' and r.ref = any (array['AMD-FA-004.001','AMD-FA-004.002','AMD-FA-004.003','AMD-FA-004.004','AMD-FA-004.005']) on conflict do nothing;
+insert into tasks (workspace_id, ref, module, title, source_section, priority, status, security_critical, source_key, target_release_id, description)
+select w.id, 'DEV-0203', 'Design system', 'Modular visual workspace: Component library', 'AMD-FA-004 Modular visual workspace', 2, 'backlog', false, '4921710e',
+  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'),
+  'Covers 20 requirement(s) from AMD-FA-004 Modular visual workspace.'
+from _ws w on conflict do nothing;
+insert into task_requirements (workspace_id, task_id, requirement_id) select t.workspace_id, t.id, r.id from tasks t join requirements r on r.workspace_id = t.workspace_id where t.workspace_id = (select id from _ws) and t.ref = 'DEV-0203' and r.ref = any (array['AMD-FA-004.006','AMD-FA-004.007','AMD-FA-004.008','AMD-FA-004.009','AMD-FA-004.010','AMD-FA-004.011','AMD-FA-004.012','AMD-FA-004.013','AMD-FA-004.014','AMD-FA-004.015','AMD-FA-004.016','AMD-FA-004.017','AMD-FA-004.018','AMD-FA-004.019','AMD-FA-004.020','AMD-FA-004.021','AMD-FA-004.022','AMD-FA-004.023','AMD-FA-004.024','AMD-FA-004.025']) on conflict do nothing;
+insert into tasks (workspace_id, ref, module, title, source_section, priority, status, security_critical, source_key, target_release_id, description)
+select w.id, 'DEV-0204', 'Design system', 'Modular visual workspace: Screens', 'AMD-FA-004 Modular visual workspace', 1, 'backlog', false, '2dca36d4',
+  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'),
+  'Covers 9 requirement(s) from AMD-FA-004 Modular visual workspace.'
+from _ws w on conflict do nothing;
+insert into task_requirements (workspace_id, task_id, requirement_id) select t.workspace_id, t.id, r.id from tasks t join requirements r on r.workspace_id = t.workspace_id where t.workspace_id = (select id from _ws) and t.ref = 'DEV-0204' and r.ref = any (array['AMD-FA-004.026','AMD-FA-004.027','AMD-FA-004.028','AMD-FA-004.029','AMD-FA-004.030','AMD-FA-004.031','AMD-FA-004.032','AMD-FA-004.033','AMD-FA-004.034']) on conflict do nothing;
 insert into tasks (workspace_id, ref, module, title, source_section, priority, business_impact, status, blocked_reason, est_engineering_minutes, est_founder_minutes, acceptance_criteria, security_critical, target_release_id, description)
 select w.id, 'S1-01', 'Platform', 'Repository, verbatim spec, amendments, decision log and generated backlog', 'SPEC-36, AMD-FA-001', 1, 5, 'review', null, 60, 10, 'Spec in docs/MASTER_SPECIFICATION.md matches the founder''s text. Backlog generator reports every requirement in exactly one task.', false,
-  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'S1 build plan task.'
+  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'Part of S1, the self-hosting release: repository, verbatim spec, amendments, decision log and generated backlog. Built from SPEC-36, AMD-FA-001.'
 from _ws w on conflict do nothing;
 insert into tasks (workspace_id, ref, module, title, source_section, priority, business_impact, status, blocked_reason, est_engineering_minutes, est_founder_minutes, acceptance_criteria, security_critical, target_release_id, description)
 select w.id, 'S1-02', 'Platform', 'Platform schema: people, organizations, workspaces, branding, audit log, outbox', 'SPEC-3, SPEC-30, SPEC-31, AMD-OW-004', 1, 5, 'review', null, 180, 0, 'Migrations build a fresh database. Workspaces enforce engagement-has-organization and product-has-none. Audit rows are written for every change with secrets redacted.', true,
-  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'S1 build plan task.'
+  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'Part of S1, the self-hosting release: platform schema: people, organizations, workspaces, branding, audit log, outbox. Built from SPEC-3, SPEC-30, SPEC-31, AMD-OW-004.'
 from _ws w on conflict do nothing;
 insert into tasks (workspace_id, ref, module, title, source_section, priority, business_impact, status, blocked_reason, est_engineering_minutes, est_founder_minutes, acceptance_criteria, security_critical, target_release_id, description)
 select w.id, 'S1-03', 'Product Development', 'Development engines schema: requirements, tasks, dependencies, evidence, approvals, releases', 'AMD-FA-001, SPEC-18, SPEC-12', 1, 5, 'review', null, 240, 0, 'A task can''t reach Accepted without verified evidence and founder acceptance, or Released without a verified release. Dependency cycles are rejected. Approvals can''t be edited or deleted.', true,
-  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'S1 build plan task.'
+  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'Part of S1, the self-hosting release: development engines schema: requirements, tasks, dependencies, evidence, approvals, releases. Built from AMD-FA-001, SPEC-18, SPEC-12.'
 from _ws w on conflict do nothing;
 insert into tasks (workspace_id, ref, module, title, source_section, priority, business_impact, status, blocked_reason, est_engineering_minutes, est_founder_minutes, acceptance_criteria, security_critical, target_release_id, description)
 select w.id, 'S1-04', 'Knowledge Core', 'Knowledge Core, agents, templates, assignments and AI record schema', 'AMD-FA-002, AMD-FA-003', 1, 5, 'review', null, 240, 0, 'Knowledge revisions are immutable and versioned; only founder or admin approve; restricted records are founder or admin only. Assignments freeze their text and context manifest. Agent results become unverified evidence.', true,
-  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'S1 build plan task.'
+  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'Part of S1, the self-hosting release: knowledge Core, agents, templates, assignments and AI record schema. Built from AMD-FA-002, AMD-FA-003.'
 from _ws w on conflict do nothing;
 insert into tasks (workspace_id, ref, module, title, source_section, priority, business_impact, status, blocked_reason, est_engineering_minutes, est_founder_minutes, acceptance_criteria, security_critical, target_release_id, description)
 select w.id, 'S1-05', 'Security', 'Policy and integrity test suite', 'AMD-OW-004', 1, 5, 'review', null, 180, 0, 'Automated tests prove: customers can''t read, write or delete another organization''s rows; customers never see internal products, tasks, knowledge or assignments; contractors see only assigned workspaces; status, approval and immutability rules hold.', true,
-  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'S1 build plan task.'
+  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'Part of S1, the self-hosting release: policy and integrity test suite. Built from AMD-OW-004.'
 from _ws w on conflict do nothing;
 insert into tasks (workspace_id, ref, module, title, source_section, priority, business_impact, status, blocked_reason, est_engineering_minutes, est_founder_minutes, acceptance_criteria, security_critical, target_release_id, description)
 select w.id, 'S1-06', 'Platform', 'Next.js app scaffold, tooling and CI', 'SPEC-32', 1, 5, 'review', null, 120, 0, 'Typecheck, lint and tests run in CI on every push. The app runs locally against the dev database.', false,
-  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'S1 build plan task.'
+  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'Part of S1, the self-hosting release: next.js app scaffold, tooling and CI. Built from SPEC-32.'
 from _ws w on conflict do nothing;
 insert into tasks (workspace_id, ref, module, title, source_section, priority, business_impact, status, blocked_reason, est_engineering_minutes, est_founder_minutes, acceptance_criteria, security_critical, target_release_id, description)
 select w.id, 'S1-07', 'Design system', 'Design system and component gallery', 'SPEC-29, AMD-OW-006', 1, 5, 'review', null, 240, 60, 'Gallery page shows type scale, color tokens in light and dark, buttons, inputs, tables, status chips, dialogs and empty states. Founder approves it on desktop and phone.', false,
-  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'S1 build plan task.'
+  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'Part of S1, the self-hosting release: design system and component gallery. Built from SPEC-29, AMD-OW-006.'
 from _ws w on conflict do nothing;
 insert into tasks (workspace_id, ref, module, title, source_section, priority, business_impact, status, blocked_reason, est_engineering_minutes, est_founder_minutes, acceptance_criteria, security_critical, target_release_id, description)
 select w.id, 'S1-08', 'Platform', 'Sign-in, invitations, staff MFA and step-up verification', 'SPEC-3, AMD-FD-001', 1, 5, 'backlog', null, 300, 20, 'Staff can''t reach the Command Center without MFA. Invites are single-use and expire in 7 days. Founder acceptance requires an MFA-verified session.', true,
-  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'S1 build plan task.'
+  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'Part of S1, the self-hosting release: sign-in, invitations, staff MFA and step-up verification. Built from SPEC-3, AMD-FD-001.'
 from _ws w on conflict do nothing;
 insert into tasks (workspace_id, ref, module, title, source_section, priority, business_impact, status, blocked_reason, est_engineering_minutes, est_founder_minutes, acceptance_criteria, security_critical, target_release_id, description)
 select w.id, 'S1-09', 'Shell and navigation', 'Command Center shell with Product Development and Knowledge navigation', 'SPEC-5, AMD-FA-001', 1, 5, 'review', null, 180, 20, 'Every nav item routes to a working page or a clearly labeled not-yet-built page. No dead buttons.', false,
-  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'S1 build plan task.'
+  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'Part of S1, the self-hosting release: command Center shell with Product Development and Knowledge navigation. Built from SPEC-5, AMD-FA-001.'
 from _ws w on conflict do nothing;
 insert into tasks (workspace_id, ref, module, title, source_section, priority, business_impact, status, blocked_reason, est_engineering_minutes, est_founder_minutes, acceptance_criteria, security_critical, target_release_id, description)
 select w.id, 'S1-10', 'Product Development', 'Backlog view: all tasks, filters, priority and release grouping', 'AMD-FA-001', 1, 5, 'review', null, 240, 15, 'Shows every task with status, priority, module, release and estimates. Filters by status, module, release, security-critical and readiness. Priority changes save and are audited.', false,
-  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'S1 build plan task.'
+  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'Part of S1, the self-hosting release: backlog view: all tasks, filters, priority and release grouping. Built from AMD-FA-001.'
 from _ws w on conflict do nothing;
 insert into tasks (workspace_id, ref, module, title, source_section, priority, business_impact, status, blocked_reason, est_engineering_minutes, est_founder_minutes, acceptance_criteria, security_critical, target_release_id, description)
 select w.id, 'S1-11', 'Product Development', 'Task detail: edit, dependencies, estimates, code references, evidence, status', 'AMD-FA-001', 1, 5, 'review', null, 300, 15, 'All task fields editable. Status changes that break a rule show the rule in plain words. Evidence can be added; verification records who verified. Requirements linked to the task are listed with their source lines.', true,
-  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'S1 build plan task.'
+  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'Part of S1, the self-hosting release: task detail: edit, dependencies, estimates, code references, evidence, status. Built from AMD-FA-001.'
 from _ws w on conflict do nothing;
 insert into tasks (workspace_id, ref, module, title, source_section, priority, business_impact, status, blocked_reason, est_engineering_minutes, est_founder_minutes, acceptance_criteria, security_critical, target_release_id, description)
 select w.id, 'S1-12', 'Product Development', 'Available Time: recommend work that fits your time', 'AMD-FA-001', 1, 5, 'review', null, 120, 15, 'Choose 15 min, 30 min, 1 h, 2 h, 4 h or custom. Recommendations exclude blocked tasks and tasks with unfinished dependencies, show founder and engineering time separately, and open the task with Generate Assignment one click away.', false,
-  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'S1 build plan task.'
+  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'Part of S1, the self-hosting release: available Time: recommend work that fits your time. Built from AMD-FA-001.'
 from _ws w on conflict do nothing;
 insert into tasks (workspace_id, ref, module, title, source_section, priority, business_impact, status, blocked_reason, est_engineering_minutes, est_founder_minutes, acceptance_criteria, security_critical, target_release_id, description)
 select w.id, 'S1-13', 'Knowledge Core', 'Knowledge Core screens: records, revisions, approval, sensitivity', 'AMD-FA-002', 1, 5, 'review', null, 300, 30, 'Create records and revisions, approve or reject drafts, see history. AI-generated and draft content is labeled distinctly from approved content.', true,
-  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'S1 build plan task.'
+  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'Part of S1, the self-hosting release: knowledge Core screens: records, revisions, approval, sensitivity. Built from AMD-FA-002.'
 from _ws w on conflict do nothing;
 insert into tasks (workspace_id, ref, module, title, source_section, priority, business_impact, status, blocked_reason, est_engineering_minutes, est_founder_minutes, acceptance_criteria, security_critical, target_release_id, description)
 select w.id, 'S1-14', 'Knowledge Core', 'Generate Assignment: recipient templates, context selection, export, history, manual results', 'AMD-FA-002, SPEC-19', 1, 5, 'review', null, 360, 30, 'From any task: pick OVERWATCH, Claude Code, Codex or custom; include or exclude each context record; copy or download as Markdown or JSON. Restricted records are excluded unless explicitly included. Every generated assignment is saved with its exact context revisions. Pasted results become unverified evidence.', true,
-  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'S1 build plan task.'
+  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'Part of S1, the self-hosting release: generate Assignment: recipient templates, context selection, export, history, manual results. Built from AMD-FA-002, SPEC-19.'
 from _ws w on conflict do nothing;
 insert into tasks (workspace_id, ref, module, title, source_section, priority, business_impact, status, blocked_reason, est_engineering_minutes, est_founder_minutes, acceptance_criteria, security_critical, target_release_id, description)
 select w.id, 'S1-15', 'Product Development', 'Releases: versions, changelog, known limitations, deployment verification', 'AMD-FA-001', 1, 5, 'review', null, 180, 15, 'A release can''t be marked released until a person verifies the deployment. The changelog lists accepted tasks in the release.', false,
-  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'S1 build plan task.'
+  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'Part of S1, the self-hosting release: releases: versions, changelog, known limitations, deployment verification. Built from AMD-FA-001.'
 from _ws w on conflict do nothing;
 insert into tasks (workspace_id, ref, module, title, source_section, priority, business_impact, status, blocked_reason, est_engineering_minutes, est_founder_minutes, acceptance_criteria, security_critical, target_release_id, description)
 select w.id, 'S1-16', 'Platform', 'Branding settings: studio name, logo, portal identity, email sender and domain', 'AMD-FD-001, D-28', 1, 5, 'review', null, 90, 10, 'Changing branding in Settings changes the app with no code change. Only founder or admin can edit it.', false,
-  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'S1 build plan task.'
+  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'Part of S1, the self-hosting release: branding settings: studio name, logo, portal identity, email sender and domain. Built from AMD-FD-001, D-28.'
 from _ws w on conflict do nothing;
 insert into tasks (workspace_id, ref, module, title, source_section, priority, business_impact, status, blocked_reason, est_engineering_minutes, est_founder_minutes, acceptance_criteria, security_critical, target_release_id, description)
 select w.id, 'S1-17', 'Platform', 'Free-tier Supabase and Vercel setup with separated environments', 'AMD-OW-004, AMD-OW-006, D-21', 1, 5, 'blocked', 'Needs the founder to create free Supabase and Vercel accounts', 60, 45, 'Dev and staging databases exist on the free tier. Preview deploys per branch. No key works in two environments. No paid plan.', true,
-  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'S1 build plan task.'
+  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'Part of S1, the self-hosting release: free-tier Supabase and Vercel setup with separated environments. Built from AMD-OW-004, AMD-OW-006, D-21.'
 from _ws w on conflict do nothing;
 insert into tasks (workspace_id, ref, module, title, source_section, priority, business_impact, status, blocked_reason, est_engineering_minutes, est_founder_minutes, acceptance_criteria, security_critical, target_release_id, description)
 select w.id, 'S1-18', 'Platform', 'Seed import and production bootstrap script', 'SPEC-34', 1, 5, 'review', null, 90, 10, 'Dev gets synthetic users and the Ridgeline demo. Production bootstrap loads only the Studio OS product, backlog, agents, templates and knowledge, with no synthetic users.', false,
-  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'S1 build plan task.'
+  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'Part of S1, the self-hosting release: seed import and production bootstrap script. Built from SPEC-34.'
+from _ws w on conflict do nothing;
+insert into tasks (workspace_id, ref, module, title, source_section, priority, business_impact, status, blocked_reason, est_engineering_minutes, est_founder_minutes, acceptance_criteria, security_critical, target_release_id, description)
+select w.id, 'S1-20', 'Design system', 'Modular visual workspace: bento cells, dark Command Center, signature Available Time', 'AMD-FA-004', 1, 5, 'review', null, 600, 45, 'Command Center, product workspace (overview, board, list), task workspace, Available Time, assignment builder and Knowledge library use the bento cell library on real data only. Provisional estimates can be proposed in bulk and are flagged. Works on desktop and phone. All existing tests still pass.', false,
+  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'Part of S1, the self-hosting release: modular visual workspace: bento cells, dark Command Center, signature Available Time. Built from AMD-FA-004.'
 from _ws w on conflict do nothing;
 insert into tasks (workspace_id, ref, module, title, source_section, priority, business_impact, status, blocked_reason, est_engineering_minutes, est_founder_minutes, acceptance_criteria, security_critical, target_release_id, description)
 select w.id, 'S1-19', 'Product Development', 'Founder walkthrough and acceptance of S1', 'AMD-FA-001', 1, 5, 'backlog', null, 0, 90, 'Founder runs the S1 checklist on a preview link and records acceptance per task.', false,
-  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'S1 build plan task.'
+  (select r.id from releases r where r.workspace_id = w.id and r.version = '0.1.0'), 'Part of S1, the self-hosting release: founder walkthrough and acceptance of S1. Built from AMD-FA-001.'
 from _ws w on conflict do nothing;
 insert into task_dependencies (workspace_id, task_id, depends_on_id) select a.workspace_id, a.id, b.id from tasks a join tasks b on b.workspace_id = a.workspace_id where a.workspace_id = (select id from _ws) and a.ref = 'S1-02' and b.ref = 'S1-01' on conflict do nothing;
 insert into task_dependencies (workspace_id, task_id, depends_on_id) select a.workspace_id, a.id, b.id from tasks a join tasks b on b.workspace_id = a.workspace_id where a.workspace_id = (select id from _ws) and a.ref = 'S1-03' and b.ref = 'S1-02' on conflict do nothing;
@@ -2733,6 +2789,7 @@ insert into task_dependencies (workspace_id, task_id, depends_on_id) select a.wo
 insert into task_dependencies (workspace_id, task_id, depends_on_id) select a.workspace_id, a.id, b.id from tasks a join tasks b on b.workspace_id = a.workspace_id where a.workspace_id = (select id from _ws) and a.ref = 'S1-16' and b.ref = 'S1-09' on conflict do nothing;
 insert into task_dependencies (workspace_id, task_id, depends_on_id) select a.workspace_id, a.id, b.id from tasks a join tasks b on b.workspace_id = a.workspace_id where a.workspace_id = (select id from _ws) and a.ref = 'S1-18' and b.ref = 'S1-03' on conflict do nothing;
 insert into task_dependencies (workspace_id, task_id, depends_on_id) select a.workspace_id, a.id, b.id from tasks a join tasks b on b.workspace_id = a.workspace_id where a.workspace_id = (select id from _ws) and a.ref = 'S1-18' and b.ref = 'S1-04' on conflict do nothing;
+insert into task_dependencies (workspace_id, task_id, depends_on_id) select a.workspace_id, a.id, b.id from tasks a join tasks b on b.workspace_id = a.workspace_id where a.workspace_id = (select id from _ws) and a.ref = 'S1-20' and b.ref = 'S1-07' on conflict do nothing;
 insert into task_dependencies (workspace_id, task_id, depends_on_id) select a.workspace_id, a.id, b.id from tasks a join tasks b on b.workspace_id = a.workspace_id where a.workspace_id = (select id from _ws) and a.ref = 'S1-19' and b.ref = 'S1-10' on conflict do nothing;
 insert into task_dependencies (workspace_id, task_id, depends_on_id) select a.workspace_id, a.id, b.id from tasks a join tasks b on b.workspace_id = a.workspace_id where a.workspace_id = (select id from _ws) and a.ref = 'S1-19' and b.ref = 'S1-11' on conflict do nothing;
 insert into task_dependencies (workspace_id, task_id, depends_on_id) select a.workspace_id, a.id, b.id from tasks a join tasks b on b.workspace_id = a.workspace_id where a.workspace_id = (select id from _ws) and a.ref = 'S1-19' and b.ref = 'S1-12' on conflict do nothing;
@@ -2740,6 +2797,7 @@ insert into task_dependencies (workspace_id, task_id, depends_on_id) select a.wo
 insert into task_dependencies (workspace_id, task_id, depends_on_id) select a.workspace_id, a.id, b.id from tasks a join tasks b on b.workspace_id = a.workspace_id where a.workspace_id = (select id from _ws) and a.ref = 'S1-19' and b.ref = 'S1-14' on conflict do nothing;
 insert into task_dependencies (workspace_id, task_id, depends_on_id) select a.workspace_id, a.id, b.id from tasks a join tasks b on b.workspace_id = a.workspace_id where a.workspace_id = (select id from _ws) and a.ref = 'S1-19' and b.ref = 'S1-15' on conflict do nothing;
 insert into task_dependencies (workspace_id, task_id, depends_on_id) select a.workspace_id, a.id, b.id from tasks a join tasks b on b.workspace_id = a.workspace_id where a.workspace_id = (select id from _ws) and a.ref = 'S1-19' and b.ref = 'S1-16' on conflict do nothing;
+insert into task_dependencies (workspace_id, task_id, depends_on_id) select a.workspace_id, a.id, b.id from tasks a join tasks b on b.workspace_id = a.workspace_id where a.workspace_id = (select id from _ws) and a.ref = 'S1-19' and b.ref = 'S1-20' on conflict do nothing;
 insert into evidence (workspace_id, task_id, kind, summary, submitted_via) select workspace_id, id, 'test_run', 'Claude (build session): Spec committed verbatim to docs/MASTER_SPECIFICATION.md. scripts/build-backlog.mjs: 1,421 requirements in 201 tasks, coverage check passed.', 'agent_manual' from tasks where workspace_id = (select id from _ws) and ref = 'S1-01';
 insert into evidence (workspace_id, task_id, kind, summary, submitted_via) select workspace_id, id, 'test_run', 'Claude (build session): npm run test:db: 23 of 23 policy and integrity tests pass (cross-organization read/write/delete, customer and contractor scope, status, approval and immutability rules).', 'agent_manual' from tasks where workspace_id = (select id from _ws) and ref = 'S1-02';
 insert into evidence (workspace_id, task_id, kind, summary, submitted_via) select workspace_id, id, 'test_run', 'Claude (build session): npm run test:db: 23 of 23 policy and integrity tests pass (cross-organization read/write/delete, customer and contractor scope, status, approval and immutability rules).', 'agent_manual' from tasks where workspace_id = (select id from _ws) and ref = 'S1-03';
@@ -2757,6 +2815,7 @@ insert into evidence (workspace_id, task_id, kind, summary, submitted_via) selec
 insert into evidence (workspace_id, task_id, kind, summary, submitted_via) select workspace_id, id, 'test_run', 'Claude (build session): Releases page built: changelog, limitations, deployment verification form. Not yet exercised by the walkthrough.', 'agent_manual' from tasks where workspace_id = (select id from _ws) and ref = 'S1-15';
 insert into evidence (workspace_id, task_id, kind, summary, submitted_via) select workspace_id, id, 'test_run', 'Claude (build session): tests/e2e/walkthrough.mjs: 13 of 13 browser steps pass against the dev server (founder, contractor and customer sessions; desktop, phone, light and dark).', 'agent_manual' from tasks where workspace_id = (select id from _ws) and ref = 'S1-16';
 insert into evidence (workspace_id, task_id, kind, summary, submitted_via) select workspace_id, id, 'test_run', 'Claude (build session): supabase/seed.sql (dev) and supabase/bootstrap/product.sql (production, no synthetic users) generated by scripts/build-seed.mjs.', 'agent_manual' from tasks where workspace_id = (select id from _ws) and ref = 'S1-18';
+insert into evidence (workspace_id, task_id, kind, summary, submitted_via) select workspace_id, id, 'test_run', 'Claude (build session): Redesign built on the existing schema and actions. npm run test:db: 24 of 24 pass (adds provisional-estimate test). scripts/e2e.sh: 13 of 13 browser steps pass, with screenshots of every redesigned screen on desktop and phone.', 'agent_manual' from tasks where workspace_id = (select id from _ws) and ref = 'S1-20';
 insert into task_code_refs (workspace_id, task_id, kind, value, url) select workspace_id, id, 'repository', 'natethomasltd-cloud/studio-os', 'https://github.com/natethomasltd-cloud/studio-os' from tasks where workspace_id = (select id from _ws) and ref like 'S1-%';
 insert into ai_agents (name, recipient_kind, description) values ('OVERWATCH', 'overwatch_chatgpt', 'ChatGPT-based chief of staff: strategic review, requirements refinement and prompt preparation.') on conflict (name) do nothing;
 insert into ai_agents (name, recipient_kind, description) values ('Claude Code', 'claude_code', 'Architecture and implementation.') on conflict (name) do nothing;
@@ -5035,6 +5094,53 @@ Long-term vision: native OpenAI and Anthropic integration inside the Command Cen
 12. AI cost tracking and budget enforcement.
 
 The first release keeps manual prompt export and result submission. No paid API service is provisioned without founder approval.
+
+## AMD-FA-004 — Modular visual workspace
+
+Studio OS presents information as a modular, bento-grid workspace with progressive disclosure. Tables remain for detailed data management but are not the primary experience. The underlying architecture, security policies, business logic and tests are unchanged.
+
+### Visual language
+
+- Command Center dark by default: navigation #101720, workspace #151C25, surfaces #202A36, borders #303D4C, accent #739AC1, primary text #F1F5F9, secondary text #9DAEBF.
+- Client Portal light by default: navigation #FFFFFF, workspace #F3F5F8, surfaces #FFFFFF, borders #E0E6EC, accent #416D98, primary text #203B56, secondary text #68798A.
+- Inter for primary typography; Manrope for display typography.
+- Lucide iconography, restrained radii, subtle borders, minimal shadows.
+- No excessive gradients, glassmorphism, neon accents or oversized decoration; a visual identity independent of Vigilem Systems.
+
+### Component library
+
+- Metric cells.
+- Product cards.
+- Project cards.
+- Action center cells.
+- Progress rings.
+- Progress bars.
+- Release timelines.
+- Milestone trackers.
+- Dependency visualizations.
+- Status distribution charts.
+- Activity feeds.
+- Approval queues.
+- Agent status cards.
+- Financial summary cells.
+- Calendar and upcoming event cells.
+- Document and knowledge cards.
+- Quick-action panels.
+- Expandable detail panels.
+- Empty states.
+- Blocker and exception indicators.
+
+### Screens
+
+- Command Center cells: active products and releases, development progress, requirements and backlog summaries, founder action center, Available Time, blocked work, upcoming milestones, recent activity, AI and assignment activity; reserved space for future commercial cells without fabricated data.
+- Product Development workspace: product identity, current release, progress, module cards, requirements coverage, review and testing status, dependencies, release roadmap, recent activity, recommended next actions; card, board and list views.
+- Task detail as a visual workspace with contextual editing per cell.
+- Available Time as a signature feature: prominent time selection, a recommended next action with its reasons, impact, founder and engineering time, dependencies and what it unblocks.
+- Propose provisional time estimates in bulk, clearly identified as provisional and correctable by the founder.
+- Assignment builder with recipient cards, context-selection cells, preview, revision history, export and evidence submission, prepared for future native AI integration.
+- Knowledge Core as a categorized visual library with search and filtering.
+- Responsive desktop and mobile layouts.
+- Dashboard layouts designed so future customization, cell rearrangement and per-user workspace preferences need no architectural rework. Full drag-and-drop customization is not required yet.
 ', 'imported', 'approved' from rec;
 with rec as (insert into knowledge_records (workspace_id, category, title, source, sensitivity) select id, 'decision', 'Decision log', 'docs/DECISIONS.md', 'confidential' from _ws returning id)
 insert into knowledge_revisions (record_id, body, origin, status) select id, '# Decision Log
@@ -5081,5 +5187,9 @@ Status: Approved · Proposed · Open · Superseded
 | D-34 | **AI is provider-independent and Studio OS owns the records.** Schema includes agents, conversations, messages, action proposals and AI usage from S1; no provider is called until a paid API is approved. A model''s reply never completes an engineering task; agents propose, people approve. | AMD-FA-002, AMD-FA-003, without refactoring later | Proposed |
 | D-35 | **Data access runs as the signed-in user.** The app connects to Postgres and, inside each transaction, switches to role `authenticated` with the user''s claims, so row-level security governs every screen. The pool is private to `src/lib/db.ts`; no request path runs privileged queries. Works the same on Supabase and plain Postgres (portable to Azure). | One security boundary, tested once (AMD-OW-004) | Proposed |
 | D-36 | **Development sign-in uses synthetic users and is impossible in production builds.** Supabase Auth with MFA replaces it in S1-08 once the free-tier project exists. | Build and review now without real accounts | Proposed |
+| D-37 | **Dashboards are bento grids defined as data.** Each page lists its cells and sizes in `src/lib/layouts.ts`; cells are self-contained components on shared semantic tokens. Per-user layouts later store that list, with no change to cells. | AMD-FA-004 customization without rework | Proposed |
+| D-38 | **Two themes, one token set.** Command Center dark by default; Client Portal light (`.theme-portal`). Components use semantic tokens only. Inter body, Manrope display, Lucide icons, self-hosted fonts (no runtime font requests). | AMD-FA-004 | Proposed |
+| D-39 | **Provisional estimates.** Studio OS may propose estimates from a task''s size and risk; they are flagged provisional, rank slightly lower, and become real when a person saves or confirms them. | AMD-FA-004 Available Time | Proposed |
+| D-40 | **Current-release work ranks first in Available Time.** The earliest unreleased release gets a boost; Later work is pushed down. | Keeps recommendations aimed at what ships next | Proposed |
 ', 'imported', 'approved' from rec;
 drop table _ws;
