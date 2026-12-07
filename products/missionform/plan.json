@@ -1,0 +1,742 @@
+{
+  "workspace": {
+    "key": "MF",
+    "name": "MissionForm Ministry Platform",
+    "description": "Ministry Knowledge and Ministry Playbook: configurable multi-church platform (Directive 001, Founder Authorization 001)."
+  },
+  "releases": [
+    {
+      "key": "P0",
+      "version": "0.1.0",
+      "name": "P0 Foundation"
+    },
+    {
+      "key": "P1",
+      "version": "0.2.0",
+      "name": "P1 Supervised pilot"
+    },
+    {
+      "key": "P2",
+      "version": "0.3.0",
+      "name": "P2 Commercial release"
+    },
+    {
+      "key": "LATER",
+      "version": "later",
+      "name": "Later"
+    }
+  ],
+  "tasks": [
+    {
+      "ref": "MF-001",
+      "release": "P0",
+      "workstream": "WS0",
+      "module": "Platform",
+      "title": "Audit the Riverbend prototype and freeze it as the experience reference",
+      "eng": 360,
+      "founder": 60,
+      "deps": [],
+      "security": false,
+      "acceptance": [
+        "Prototype copied unchanged into the product repo under reference/riverbend/ with its checksum.",
+        "Audit lists every screen, flow, data shape and rule, each mapped to a task in this plan."
+      ],
+      "sources": "AUTH-001 Execution; DIR-001 Execution",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-002",
+      "release": "P0",
+      "workstream": "WS7",
+      "module": "Platform",
+      "title": "Product repository, Next.js + Supabase skeleton, CI, local database",
+      "eng": 720,
+      "founder": 30,
+      "deps": [],
+      "security": false,
+      "acceptance": [
+        "Fresh clone builds, type-checks and runs the test suite in CI.",
+        "Local database rebuilds from migrations with one command."
+      ],
+      "sources": "AUTH-001 Architecture",
+      "blocked": "Founder decision F-02: repository location",
+      "status": "todo"
+    },
+    {
+      "ref": "MF-003",
+      "release": "P0",
+      "workstream": "WS7",
+      "module": "Security",
+      "title": "Tenancy schema: churches, campuses, ministries, teams, roles, memberships, with row-level security",
+      "eng": 1440,
+      "founder": 0,
+      "deps": [
+        "MF-002"
+      ],
+      "security": true,
+      "acceptance": [
+        "Every table has RLS.",
+        "Tests prove cross-church reads, writes and deletes fail for every table.",
+        "Two fictional churches in one database see only their own rows."
+      ],
+      "sources": "DIR-001 WS7, WS8",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-004",
+      "release": "P0",
+      "workstream": "WS7",
+      "module": "Security",
+      "title": "Authentication and server authorization: invitation-only accounts, admin second factor, contextual permissions",
+      "eng": 960,
+      "founder": 0,
+      "deps": [
+        "MF-003"
+      ],
+      "security": true,
+      "acceptance": [
+        "Public sign-up is off.",
+        "Church admins and staff need a second factor.",
+        "A permission check exists server-side for every write; tests cover role and campus/ministry context."
+      ],
+      "sources": "DIR-001 WS7",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-005",
+      "release": "P0",
+      "workstream": "WS7",
+      "module": "Platform",
+      "title": "Audit log, outbox, archive and version conventions",
+      "eng": 600,
+      "founder": 0,
+      "deps": [
+        "MF-003"
+      ],
+      "security": true,
+      "acceptance": [
+        "Every insert, update and archive writes an audit row with the actor and church.",
+        "Nothing user-facing is hard-deleted; history survives archive."
+      ],
+      "sources": "DIR-001 WS3, WS7",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-006",
+      "release": "P0",
+      "workstream": "WS6",
+      "module": "Design",
+      "title": "Port the prototype's design system and app shell into components",
+      "eng": 1440,
+      "founder": 120,
+      "deps": [
+        "MF-002"
+      ],
+      "security": false,
+      "acceptance": [
+        "Side-by-side review against the reference shows no unapproved visual change.",
+        "Light and dark, mobile and desktop pass accessibility contrast checks."
+      ],
+      "sources": "AUTH-001 priority 1, 8",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-007",
+      "release": "P0",
+      "workstream": "WS7",
+      "module": "Studio OS",
+      "title": "MissionForm product workspace in Studio OS (MF)",
+      "eng": 240,
+      "founder": 0,
+      "deps": [],
+      "security": false,
+      "acceptance": [
+        "Bootstrap SQL loads into a fresh Studio OS database and creates workspace MF with releases, tasks, criteria and dependencies.",
+        "Loading it twice changes nothing."
+      ],
+      "sources": "AUTH-001 Execution",
+      "blocked": null,
+      "status": "review"
+    },
+    {
+      "ref": "MF-010",
+      "release": "P1",
+      "workstream": "WS4",
+      "module": "Knowledge",
+      "title": "Knowledge records: revisions, approval workflow, owners, ministries, effective dates, review schedule, archive",
+      "eng": 2400,
+      "founder": 120,
+      "deps": [
+        "MF-003",
+        "MF-005"
+      ],
+      "security": true,
+      "acceptance": [
+        "Only approved revisions are shown to volunteers.",
+        "An approved revision is immutable; changes create a new revision.",
+        "Records past their review date are flagged to their owner."
+      ],
+      "sources": "DIR-001 WS4",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-011",
+      "release": "P1",
+      "workstream": "WS4",
+      "module": "Knowledge",
+      "title": "Permission-aware search, uploads, links and video",
+      "eng": 1440,
+      "founder": 0,
+      "deps": [
+        "MF-010"
+      ],
+      "security": true,
+      "acceptance": [
+        "Search never returns a record the user can't open.",
+        "Files are stored per church and unreadable across churches (tested)."
+      ],
+      "sources": "DIR-001 WS4",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-012",
+      "release": "P1",
+      "workstream": "WS2",
+      "module": "Templates",
+      "title": "Template model: JSON definitions, versions, starter vs approved content, approval gates for theological, operational, safeguarding and emergency content",
+      "eng": 1200,
+      "founder": 60,
+      "deps": [
+        "MF-010"
+      ],
+      "security": true,
+      "acceptance": [
+        "Starter content is visibly marked until a church approves it.",
+        "Gated categories can't publish without a named approver."
+      ],
+      "sources": "DIR-001 WS2",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-013",
+      "release": "P1",
+      "workstream": "WS2",
+      "module": "Templates",
+      "title": "Starter content for the eight template families",
+      "eng": 960,
+      "founder": 2400,
+      "deps": [
+        "MF-012"
+      ],
+      "security": false,
+      "acceptance": [
+        "Each family has stages, lessons, scenarios, experiences, mentor activities, readiness requirements, continuing development and resources.",
+        "Founder has reviewed every lesson; all of it ships as starter content."
+      ],
+      "sources": "DIR-001 WS2",
+      "blocked": "Founder content time",
+      "status": "todo"
+    },
+    {
+      "ref": "MF-014",
+      "release": "P1",
+      "workstream": "WS3",
+      "module": "Pathways",
+      "title": "Pathway engine: stages, activities, prerequisites, conditional progression, shared foundations, versions pinned to enrollments",
+      "eng": 2400,
+      "founder": 60,
+      "deps": [
+        "MF-012"
+      ],
+      "security": true,
+      "acceptance": [
+        "Publishing a new version never changes a person's completed history.",
+        "A shared foundation is defined once and used by several pathways.",
+        "Readiness is only ever set by a person; no score is stored."
+      ],
+      "sources": "DIR-001 WS3, philosophy",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-015",
+      "release": "P1",
+      "workstream": "WS3",
+      "module": "Pathways",
+      "title": "Visual pathway studio: create, duplicate, reorder, edit, preview, publish, archive",
+      "eng": 3600,
+      "founder": 240,
+      "deps": [
+        "MF-014",
+        "MF-006"
+      ],
+      "security": false,
+      "acceptance": [
+        "A staff member builds a new role pathway end to end without code.",
+        "Preview shows exactly what a volunteer will see."
+      ],
+      "sources": "DIR-001 WS3; AUTH-001 priority 3",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-016",
+      "release": "P1",
+      "workstream": "WS6",
+      "module": "Experience",
+      "title": "Volunteer journey from the prototype, on live data",
+      "eng": 1920,
+      "founder": 120,
+      "deps": [
+        "MF-014",
+        "MF-006"
+      ],
+      "security": false,
+      "acceptance": [
+        "Every prototype volunteer screen exists with the same flow.",
+        "Works on a phone one-handed."
+      ],
+      "sources": "DIR-001 WS6; AUTH-001 priority 1",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-017",
+      "release": "P1",
+      "workstream": "WS6",
+      "module": "Experience",
+      "title": "Mentor and leader views: assignments, conversations, acknowledgments, human-confirmed readiness, safeguarding gate",
+      "eng": 2160,
+      "founder": 120,
+      "deps": [
+        "MF-016"
+      ],
+      "security": true,
+      "acceptance": [
+        "Readiness can't be confirmed while a required safeguarding item is incomplete.",
+        "Mentor notes are visible only to the roles the church allows."
+      ],
+      "sources": "DIR-001 WS6",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-018",
+      "release": "P1",
+      "workstream": "WS1",
+      "module": "Implementation",
+      "title": "Implementation center: branding, mission and beliefs, campuses, ministries, teams, roles, users, template selection, launch checklist",
+      "eng": 2400,
+      "founder": 120,
+      "deps": [
+        "MF-003",
+        "MF-006",
+        "MF-012"
+      ],
+      "security": false,
+      "acceptance": [
+        "A new fictional church is configured and launched without engineering.",
+        "Launch is blocked until required approvals are recorded."
+      ],
+      "sources": "DIR-001 WS1",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-019",
+      "release": "P1",
+      "workstream": "WS5",
+      "module": "Planning Center",
+      "title": "Verify the capability matrix against a fictional Planning Center development organization",
+      "eng": 720,
+      "founder": 120,
+      "deps": [
+        "MF-002"
+      ],
+      "security": true,
+      "acceptance": [
+        "Every row in PLANNING_CENTER_CAPABILITIES.md is marked verified or not supported, with the request used.",
+        "No real church data touched."
+      ],
+      "sources": "DIR-001 WS5",
+      "blocked": "Founder decision F-05: Planning Center developer organization and OAuth app",
+      "status": "todo"
+    },
+    {
+      "ref": "MF-020",
+      "release": "P1",
+      "workstream": "WS5",
+      "module": "Planning Center",
+      "title": "Connect, OAuth with PKCE, encrypted token storage, refresh, organization identification, permission visibility, revocation",
+      "eng": 1200,
+      "founder": 30,
+      "deps": [
+        "MF-019",
+        "MF-004"
+      ],
+      "security": true,
+      "acceptance": [
+        "Tokens are encrypted at rest and never logged.",
+        "Disconnect revokes and deletes tokens.",
+        "The screen shows which Planning Center products the connection can read."
+      ],
+      "sources": "DIR-001 WS5",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-021",
+      "release": "P1",
+      "workstream": "WS5",
+      "module": "Planning Center",
+      "title": "Read-only sync: people, campuses, teams, positions, schedules; organization-scoped external IDs; sync history and diagnostics",
+      "eng": 2880,
+      "founder": 60,
+      "deps": [
+        "MF-020"
+      ],
+      "security": true,
+      "acceptance": [
+        "Matching uses Planning Center IDs, never email alone.",
+        "A failed sync is visible with its reason and can be retried.",
+        "Nothing is written to Planning Center."
+      ],
+      "sources": "DIR-001 WS5",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-022",
+      "release": "P1",
+      "workstream": "WS4",
+      "module": "Knowledge",
+      "title": "Knowledge-to-training links and impact analysis when knowledge changes",
+      "eng": 720,
+      "founder": 0,
+      "deps": [
+        "MF-010",
+        "MF-014"
+      ],
+      "security": false,
+      "acceptance": [
+        "Revising a record lists every lesson and pathway that uses it before approval."
+      ],
+      "sources": "DIR-001 WS4",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-023",
+      "release": "P1",
+      "workstream": "WS8",
+      "module": "Validation",
+      "title": "Validation suite: two fictional churches, end-to-end journey, pathway built without code, knowledge revision effect",
+      "eng": 1440,
+      "founder": 120,
+      "deps": [
+        "MF-015",
+        "MF-017",
+        "MF-018",
+        "MF-021",
+        "MF-022"
+      ],
+      "security": true,
+      "acceptance": [
+        "All WS8 scenarios run in CI against a fresh database.",
+        "Isolation tests pass for every table."
+      ],
+      "sources": "DIR-001 WS8",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-024",
+      "release": "P1",
+      "workstream": "WS7",
+      "module": "Operations",
+      "title": "Pilot hosting: environments, backups, restore test, deploy runbook",
+      "eng": 960,
+      "founder": 120,
+      "deps": [
+        "MF-002"
+      ],
+      "security": true,
+      "acceptance": [
+        "A restore from backup is tested and timed.",
+        "Deploy and rollback follow a written runbook."
+      ],
+      "sources": "DIR-001 WS7",
+      "blocked": "Founder decision F-04: paid hosting approval",
+      "status": "todo"
+    },
+    {
+      "ref": "MF-025",
+      "release": "P1",
+      "workstream": "WS7",
+      "module": "Operations",
+      "title": "Pilot readiness review and founding-church onboarding plan",
+      "eng": 360,
+      "founder": 240,
+      "deps": [
+        "MF-023",
+        "MF-024"
+      ],
+      "security": true,
+      "acceptance": [
+        "Founder signs the pilot checklist.",
+        "Known limitations are written down and shared with the pilot church."
+      ],
+      "sources": "AUTH-001 targets",
+      "blocked": "Founder decision F-06: pilot church and data authorization",
+      "status": "todo"
+    },
+    {
+      "ref": "MF-030",
+      "release": "P2",
+      "workstream": "WS2",
+      "module": "Templates",
+      "title": "Template library operations: duplicate, customize, export, controlled adoption of master updates",
+      "eng": 1920,
+      "founder": 60,
+      "deps": [
+        "MF-012",
+        "MF-014"
+      ],
+      "security": false,
+      "acceptance": [
+        "A church sees what changed in a master update and chooses to adopt it.",
+        "A customized template never changes without the church's approval."
+      ],
+      "sources": "DIR-001 WS2",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-031",
+      "release": "P2",
+      "workstream": "WS5",
+      "module": "Planning Center",
+      "title": "Mapping, sync rules, automation and webhook receipt",
+      "eng": 2400,
+      "founder": 60,
+      "deps": [
+        "MF-021"
+      ],
+      "security": true,
+      "acceptance": [
+        "Teams and positions map to ministries and roles in the UI.",
+        "Webhook signatures are verified; replays are ignored."
+      ],
+      "sources": "DIR-001 WS5",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-032",
+      "release": "P2",
+      "workstream": "WS6",
+      "module": "Experience",
+      "title": "Scheduled-serving readiness comparison",
+      "eng": 960,
+      "founder": 60,
+      "deps": [
+        "MF-021",
+        "MF-017"
+      ],
+      "security": false,
+      "acceptance": [
+        "Leaders see who is scheduled to serve a role they are not yet confirmed for.",
+        "No ranking or score is shown."
+      ],
+      "sources": "DIR-001 WS6",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-033",
+      "release": "P2",
+      "workstream": "WS6",
+      "module": "Reporting",
+      "title": "Ministry reporting without scoring",
+      "eng": 1440,
+      "founder": 120,
+      "deps": [
+        "MF-017"
+      ],
+      "security": false,
+      "acceptance": [
+        "Reports show participation and completion, never spiritual or personal scores.",
+        "Exports are clean PDF and spreadsheet."
+      ],
+      "sources": "DIR-001 WS6",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-034",
+      "release": "P2",
+      "workstream": "WS7",
+      "module": "Admin console",
+      "title": "Internal admin console: provisioning, template distribution, feature flags, integration health, authorized support access",
+      "eng": 2400,
+      "founder": 120,
+      "deps": [
+        "MF-018",
+        "MF-030"
+      ],
+      "security": true,
+      "acceptance": [
+        "Support access requires the church's grant, is time-limited and fully audited."
+      ],
+      "sources": "DIR-001 WS7",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-035",
+      "release": "P2",
+      "workstream": "WS7",
+      "module": "Platform",
+      "title": "Portability: full church export and deletion on termination",
+      "eng": 960,
+      "founder": 60,
+      "deps": [
+        "MF-010",
+        "MF-014"
+      ],
+      "security": true,
+      "acceptance": [
+        "A church export restores into a fresh tenant.",
+        "Deletion removes every row and file for that church, verified by test."
+      ],
+      "sources": "DIR-001 WS7",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-036",
+      "release": "P2",
+      "workstream": "WS7",
+      "module": "Platform",
+      "title": "Per-church branding and the Built with MissionForm mark",
+      "eng": 480,
+      "founder": 60,
+      "deps": [
+        "MF-018"
+      ],
+      "security": false,
+      "acceptance": [
+        "Church name, logo and colors come from configuration; the MissionForm mark is discreet."
+      ],
+      "sources": "DIR-001 WS7",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-037",
+      "release": "P2",
+      "workstream": "WS8",
+      "module": "Validation",
+      "title": "Security review and production-readiness checklist",
+      "eng": 1200,
+      "founder": 240,
+      "deps": [
+        "MF-031",
+        "MF-034",
+        "MF-035"
+      ],
+      "security": true,
+      "acceptance": [
+        "Findings are filed as defects; no open critical or high finding at release."
+      ],
+      "sources": "DIR-001 WS8",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-038",
+      "release": "P2",
+      "workstream": "WS8",
+      "module": "Documentation",
+      "title": "Implementation guide, admin help, known limitations, release notes",
+      "eng": 1200,
+      "founder": 240,
+      "deps": [
+        "MF-037"
+      ],
+      "security": false,
+      "acceptance": [
+        "A new church can be implemented from the guide alone."
+      ],
+      "sources": "DIR-001 WS8",
+      "blocked": null,
+      "status": "todo"
+    },
+    {
+      "ref": "MF-050",
+      "release": "LATER",
+      "workstream": "WS5",
+      "module": "Planning Center",
+      "title": "Planning Center writes (workflow cards, notes) behind separate authorization",
+      "eng": 1920,
+      "founder": 120,
+      "deps": [
+        "MF-031"
+      ],
+      "security": true,
+      "acceptance": [
+        "Every write is authorized per church, audited, idempotent and reversible where Planning Center allows."
+      ],
+      "sources": "DIR-001 WS5",
+      "blocked": "Separate founder authorization",
+      "status": "todo"
+    },
+    {
+      "ref": "MF-051",
+      "release": "LATER",
+      "workstream": "WS4",
+      "module": "Knowledge",
+      "title": "AI-assisted drafting from approved knowledge, drafts only",
+      "eng": 2400,
+      "founder": 120,
+      "deps": [
+        "MF-011"
+      ],
+      "security": true,
+      "acceptance": [
+        "Generated text is always a draft until a person approves it.",
+        "Answers cite the record and never invent policy."
+      ],
+      "sources": "DIR-001 WS4",
+      "blocked": "Paid API approval (D-13)",
+      "status": "todo"
+    },
+    {
+      "ref": "MF-052",
+      "release": "LATER",
+      "workstream": "WS5",
+      "module": "Planning Center",
+      "title": "Groups and Forms integration",
+      "eng": 1920,
+      "founder": 60,
+      "deps": [
+        "MF-031"
+      ],
+      "security": true,
+      "acceptance": [
+        "Read paths verified against the development organization first."
+      ],
+      "sources": "DIR-001 WS5",
+      "blocked": null,
+      "status": "todo"
+    }
+  ]
+}
