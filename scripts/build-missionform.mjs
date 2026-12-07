@@ -36,7 +36,7 @@ const visit = (r, path) => {
 for (const r of refs) visit(r, []);
 
 const order = { P0: 0, P1: 1, P2: 2, LATER: 3 };
-const status = t => t.blocked ? 'blocked' : t.status === 'review' ? 'review' : t.deps.length ? 'backlog' : 'ready';
+const status = t => t.blocked ? 'blocked' : ['review', 'in_development'].includes(t.status) ? t.status : t.deps.length ? 'backlog' : 'ready';
 const priority = t => t.release === 'P0' ? 1 : t.release === 'P1' ? 1 : t.release === 'P2' ? 2 : 3;
 
 const out = [];
@@ -58,6 +58,11 @@ from _ws w on conflict do nothing;`);
   t.acceptance.forEach((a, i) => {
     out.push(`insert into acceptance_criteria (workspace_id, task_id, position, statement) select workspace_id, id, ${i + 1}, ${q(a)} from tasks where workspace_id = (select id from _ws) and ref = ${q(t.ref)} on conflict do nothing;`);
   });
+  // Agent evidence is unverified until a person verifies it; guarded so a re-run doesn't duplicate it.
+  for (const e of t.evidence ?? []) {
+    const summary = q('Claude (build session): ' + e);
+    out.push(`insert into evidence (workspace_id, task_id, kind, summary, submitted_via) select workspace_id, id, 'test_run', ${summary}, 'agent_manual' from tasks t where workspace_id = (select id from _ws) and ref = ${q(t.ref)} and not exists (select 1 from evidence e where e.task_id = t.id and e.summary = ${summary});`);
+  }
 }
 for (const t of tasks) for (const d of t.deps) {
   out.push(`insert into task_dependencies (workspace_id, task_id, depends_on_id) select a.workspace_id, a.id, b.id from tasks a join tasks b on b.workspace_id = a.workspace_id where a.workspace_id = (select id from _ws) and a.ref = ${q(t.ref)} and b.ref = ${q(d)} on conflict do nothing;`);

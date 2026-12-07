@@ -43,7 +43,10 @@
       ],
       "sources": "AUTH-001 Execution; DIR-001 Execution",
       "blocked": null,
-      "status": "todo"
+      "status": "review",
+      "evidence": [
+        "Prototype frozen unchanged at reference/riverbend/index.html in both repos, SHA-256 fac78c5e...cf15e, checked in MissionForm CI."
+      ]
     },
     {
       "ref": "MF-002",
@@ -60,8 +63,11 @@
         "Local database rebuilds from migrations with one command."
       ],
       "sources": "AUTH-001 Architecture",
-      "blocked": "Founder decision F-02: repository location",
-      "status": "todo"
+      "blocked": null,
+      "status": "review",
+      "evidence": [
+        "Repository built (commit 8cf99c7, local; push waits for the empty GitHub repo natethomasltd-cloud/missionform). npm run typecheck clean; npm run build clean; CI workflow runs checksum, test:db, typecheck, build."
+      ]
     },
     {
       "ref": "MF-003",
@@ -82,7 +88,10 @@
       ],
       "sources": "DIR-001 WS7, WS8",
       "blocked": null,
-      "status": "todo"
+      "status": "in_development",
+      "evidence": [
+        "npm run test:db: 21 of 21 pass. Every public table has RLS; Riverbend and Cedar Hill admins see zero rows of the other church in all 17 tenant tables; cross-church insert refused, update and delete touch 0 rows; composite foreign keys refuse cross-church references even for the owner; ministry leaders can't act on another ministry's enrollments."
+      ]
     },
     {
       "ref": "MF-004",
