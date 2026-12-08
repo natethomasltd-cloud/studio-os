@@ -291,7 +291,10 @@
       ],
       "sources": "DIR-001 WS3, philosophy",
       "blocked": null,
-      "status": "todo"
+      "status": "review",
+      "evidence": [
+        "missionform PR #9, CI check green (unverified agent report until founder review). Migration 0009: JSON definitions with backward-only prerequisites; progress computed from append-only events, never stored; activity trigger enforces self / mentor / leader recording and refuses locked or repeated steps; role pathways require published church-wide foundations, one foundations enrollment shared across roles. Acceptance: pinned versions tested (publishing v2 leaves v1 history unchanged); shared foundations tested; no score column (integrity test). 64/64 database tests; hosted-deploy rehearsal passes isolation checks; browser run as fictional Dana, Ben and Sam. MF-D-18."
+      ]
     },
     {
       "ref": "MF-015",
