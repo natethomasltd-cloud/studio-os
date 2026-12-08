@@ -88,9 +88,10 @@
       ],
       "sources": "DIR-001 WS7, WS8",
       "blocked": null,
-      "status": "in_development",
+      "status": "review",
       "evidence": [
-        "npm run test:db: 21 of 21 pass. Every public table has RLS; Riverbend and Cedar Hill admins see zero rows of the other church in all 17 tenant tables; cross-church insert refused, update and delete touch 0 rows; composite foreign keys refuse cross-church references even for the owner; ministry leaders can't act on another ministry's enrollments."
+        "npm run test:db: 21 of 21 pass. Every public table has RLS; Riverbend and Cedar Hill admins see zero rows of the other church in all 17 tenant tables; cross-church insert refused, update and delete touch 0 rows; composite foreign keys refuse cross-church references even for the owner; ministry leaders can't act on another ministry's enrollments.",
+        "PR #1 (natethomasltd-cloud/missionform), CI run 48082430729 passed. All 17 tenant tables: cross-church insert refused by RLS (42501), update and delete touch 0 rows, rows can't move between churches; every table has RLS (test fails on any new unlisted table). test:db 25 of 25."
       ]
     },
     {
@@ -112,7 +113,10 @@
       ],
       "sources": "DIR-001 WS7",
       "blocked": null,
-      "status": "todo"
+      "status": "review",
+      "evidence": [
+        "PR #1, CI run 48082430729 passed. Migration 0004: admin and staff powers need a second-factor session (aal2), enforced in the database and tested both ways. Supabase Auth sign-in, TOTP verify and enrollment, invitation and recovery links. NOT yet verified against a live Supabase project (none exists; needs founder approval)."
+      ]
     },
     {
       "ref": "MF-005",
@@ -152,7 +156,10 @@
       ],
       "sources": "AUTH-001 priority 1, 8",
       "blocked": null,
-      "status": "todo"
+      "status": "review",
+      "evidence": [
+        "PR #1, CI run 48082430729 passed. Prototype stylesheet ported verbatim with church-configured colours; prototype shell (bar, perspective tabs by role, footer). Browser-checked light/dark, desktop/phone; per-church colours verified by computed style."
+      ]
     },
     {
       "ref": "MF-007",
