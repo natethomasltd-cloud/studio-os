@@ -274,7 +274,8 @@
       "blocked": "Founder content time",
       "status": "todo",
       "evidence": [
-        "Starter content for 4 of 8 families exists (church-wide, First Impressions, Production, Next Gen; 10 lessons ported from the approved prototype, made generic). Still needed: founder review of every lesson; Worship, Discipleship & Connections, Leadership Development and Custom families."
+        "Starter content for 4 of 8 families exists (church-wide, First Impressions, Production, Next Gen; 10 lessons ported from the approved prototype, made generic). Still needed: founder review of every lesson; Worship, Discipleship & Connections, Leadership Development and Custom families.",
+        "missionform PR #19 (migration 0017): six starter tracks, 26 new lessons: Worship (Vocalist, Musician), Production (Audio, Presentation, Camera and livestream), Safety Team. Readable copy in docs/starter-content/worship-production-safety.md for founder review. Safety excludes use of force and armed security (MF-D-28). Families still without content: discipleship_connections, leadership. 100/100 database tests; hosted-deploy rehearsal passes."
       ]
     },
     {
@@ -341,7 +342,8 @@
       "security": false,
       "acceptance": [
         "Every prototype volunteer screen exists with the same flow.",
-        "Works on a phone one-handed."
+        "Works on a phone one-handed.",
+        "The shell follows MF-D-22: MissionForm's charcoal frame and warm neutrals, the church's logo in the header, the church's accent wherever MissionForm orange would be, and 'Built with MissionForm' small and neutral in the footer."
       ],
       "sources": "DIR-001 WS6; AUTH-001 priority 1",
       "blocked": null,
@@ -393,7 +395,9 @@
       "security": false,
       "acceptance": [
         "A new fictional church is configured and launched without engineering.",
-        "Launch is blocked until required approvals are recorded."
+        "Launch is blocked until required approvals are recorded.",
+        "A church admin uploads a full-colour logo, stored privately for that church.",
+        "MissionForm suggests a palette from the logo; the admin accepts it or chooses their own, and every colour is adjusted to pass WCAG AA before it is used."
       ],
       "sources": "DIR-001 WS1",
       "blocked": null,
@@ -460,7 +464,9 @@
         "Matching uses Planning Center IDs, never email alone.",
         "A failed sync is visible with its reason and can be retried.",
         "Nothing is written to Planning Center.",
-        "Background-check status is read from Planning Center People and shown, never stored as MissionForm's own check or re-run here."
+        "Background-check status is read from Planning Center People and shown, never stored as MissionForm's own check or re-run here.",
+        "On first connect the admin links each Planning Center team to an existing MissionForm team or creates it, and places it under a ministry (MF-D-29).",
+        "People imported onto teams show as already serving and are never enrolled automatically; a pathways queue lets leaders choose who goes through a pathway."
       ],
       "sources": "DIR-001 WS5",
       "blocked": null,
