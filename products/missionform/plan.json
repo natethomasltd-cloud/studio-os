@@ -243,7 +243,10 @@
       ],
       "sources": "DIR-001 WS2",
       "blocked": null,
-      "status": "todo"
+      "status": "in_development",
+      "evidence": [
+        "Part 1 (F-07, named approvers): missionform PR #7, CI green. Gated content can't be approved without a named approver; 10 database tests; browser-verified. Remaining for MF-012: template versions and starter-vs-approved content gates."
+      ]
     },
     {
       "ref": "MF-013",
