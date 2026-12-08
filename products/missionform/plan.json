@@ -373,7 +373,8 @@
       "blocked": null,
       "status": "review",
       "evidence": [
-        "missionform PR #14 (migration 0013). Mentor view (mentees, reflections, notes, feedback suggesting a conversation); leader view (ready-for-conversation with safeguarding flag, record ready/not yet, stage lanes, unanswered and declined, safeguarding table, encourage, future leaders, mentors, procedure updates with read status, invite by name with a personal word); volunteer sees invitation word, notes, ready confirmation and update banners; admin chooses who reads mentor feedback. Criteria: ready refused while safeguarding incomplete (tested + browser); feedback readers per church setting (tested + browser); invitation/decline, leader notes, future leaders, hand-marked policy built. 92/92 database tests (6 new); hosted-deploy rehearsal passes; full browser walk-through as Ben, Sam, Maria and Dana; no console errors."
+        "missionform PR #14 (migration 0013). Mentor view (mentees, reflections, notes, feedback suggesting a conversation); leader view (ready-for-conversation with safeguarding flag, record ready/not yet, stage lanes, unanswered and declined, safeguarding table, encourage, future leaders, mentors, procedure updates with read status, invite by name with a personal word); volunteer sees invitation word, notes, ready confirmation and update banners; admin chooses who reads mentor feedback. Criteria: ready refused while safeguarding incomplete (tested + browser); feedback readers per church setting (tested + browser); invitation/decline, leader notes, future leaders, hand-marked policy built. 92/92 database tests (6 new); hosted-deploy rehearsal passes; full browser walk-through as Ben, Sam, Maria and Dana; no console errors.",
+        "missionform PR #15 (migration 0014): shadow Sundays. The volunteer picks one of the next six Sundays; the mentor confirms or asks for another; the confirmed Sunday shows on the journey and in the leader's Shadowing coming up. Append-only shadow_plans; only the volunteer asks, only mentor or leader answers. No Planning Center writes (MF-D-25). 93/93 database tests; browser-verified as Sam, Maria and Ben."
       ]
     },
     {
@@ -396,7 +397,10 @@
       ],
       "sources": "DIR-001 WS1",
       "blocked": null,
-      "status": "todo"
+      "status": "review",
+      "evidence": [
+        "missionform PR #16 (migration 0015). /setup: launch checklist (9 items computed from the church's rows) with Launch refused by launch_church() until complete; name, mission, full-colour logo upload (raster, stored with the church, members-only route) with colours suggested from the logo or chosen, live AA-safe preview; campuses, ministries (safeguarding flag), teams, roles; people and roles. Criteria: Cedar Hill configured in the browser as its admin; launch tested end to end; an unapproved taught lesson blocks launch (tested; button disabled in browser). 96/96 database tests (3 new); hosted-deploy rehearsal passes. Account linking waits for the email sender."
+      ]
     },
     {
       "ref": "MF-019",
