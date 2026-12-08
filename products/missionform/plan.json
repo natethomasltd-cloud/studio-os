@@ -45,7 +45,8 @@
       "blocked": null,
       "status": "review",
       "evidence": [
-        "Prototype frozen unchanged at reference/riverbend/index.html in both repos, SHA-256 fac78c5e...cf15e, checked in MissionForm CI."
+        "Prototype frozen unchanged at reference/riverbend/index.html in both repos, SHA-256 fac78c5e...cf15e, checked in MissionForm CI.",
+        "missionform PR #10: docs/PROTOTYPE_AUDIT.md lists all 20 screens, 11 flows, every data shape and stated rule in the prototype, each mapped to the MF task that delivers it with its status (Built, Partly, Planned, Gap). Four gaps raised for founder decision in section 5."
       ]
     },
     {
