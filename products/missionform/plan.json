@@ -243,9 +243,10 @@
       ],
       "sources": "DIR-001 WS2",
       "blocked": null,
-      "status": "in_development",
+      "status": "review",
       "evidence": [
-        "Part 1 (F-07, named approvers): missionform PR #7, CI green. Gated content can't be approved without a named approver; 10 database tests; browser-verified. Remaining for MF-012: template versions and starter-vs-approved content gates."
+        "Part 1 (F-07, named approvers): missionform PR #7, CI green. Gated content can't be approved without a named approver; 10 database tests; browser-verified. Remaining for MF-012: template versions and starter-vs-approved content gates.",
+        "Part 2: missionform PR #8, CI green. Master templates v1 (4 families, 10 lessons from the prototype) adopted through adopt_template(); starter revisions arrive in review and reach volunteers only after the church's named approver approves; Starter tag until then. test:db 55 of 55; browser end to end; hosted deploy rehearsed (9 of 9)."
       ]
     },
     {
@@ -266,7 +267,10 @@
       ],
       "sources": "DIR-001 WS2",
       "blocked": "Founder content time",
-      "status": "todo"
+      "status": "todo",
+      "evidence": [
+        "Starter content for 4 of 8 families exists (church-wide, First Impressions, Production, Next Gen; 10 lessons ported from the approved prototype, made generic). Still needed: founder review of every lesson; Worship, Discipleship & Connections, Leadership Development and Custom families."
+      ]
     },
     {
       "ref": "MF-014",
