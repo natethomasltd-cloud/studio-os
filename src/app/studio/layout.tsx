@@ -9,7 +9,9 @@ const LATER = [
 ] as const;
 
 export default async function StudioLayout({ children }: { children: React.ReactNode }) {
-  const { me, branding, session } = await studioCtx();
+  const { me, branding, session, products } = await studioCtx();
+  // Other product workspaces the studio builds (e.g. MissionForm), loaded by the deploy (D-52).
+  const others = products.filter((p) => p.key !== 'SOS');
   const initials = (me.display_name ?? me.email).split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
   return (
     <div className="flex min-h-dvh bg-bg">
@@ -27,6 +29,8 @@ export default async function StudioLayout({ children }: { children: React.React
           <NavLink href="/studio/products/SOS/available-time" icon="Clock3">Available Time</NavLink>
           <NavLink href="/studio/products/SOS/releases" icon="Rocket">Releases</NavLink>
           <NavLink href="/studio/knowledge" icon="Library">Knowledge</NavLink>
+          {others.length > 0 && <div className="mt-5 mb-1.5 px-2.5 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-faint">Products</div>}
+          {others.map((p) => <NavLink key={p.key} href={`/studio/products/${p.key}`} icon="Boxes">{p.name}</NavLink>)}
           <div className="mt-5 mb-1.5 px-2.5 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-faint">Coming next</div>
           {LATER.map(([name, Icon, rel]) => (
             <div key={name} className="flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-[13px] text-faint" title={`Arrives in ${rel}. Tracked in the backlog.`}>
@@ -57,6 +61,7 @@ export default async function StudioLayout({ children }: { children: React.React
             <MobileNavLink href="/studio/products/SOS/available-time">Time</MobileNavLink>
             <MobileNavLink href="/studio/products/SOS/releases">Releases</MobileNavLink>
             <MobileNavLink href="/studio/knowledge">Knowledge</MobileNavLink>
+            {others.map((p) => <MobileNavLink key={p.key} href={`/studio/products/${p.key}`}>{p.key}</MobileNavLink>)}
           </nav>
         </div>
         <main className="fade-in mx-auto max-w-[1440px] pb-16">{children}</main>
