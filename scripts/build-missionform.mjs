@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Generates supabase/bootstrap/missionform.sql: the MissionForm product workspace (key MF),
 // its releases, executable tasks, acceptance criteria and dependencies, from products/missionform/plan.json.
-// Idempotent: every insert is "on conflict do nothing". Contains no people, churches or credentials.
+// Loaded on every Studio OS deploy. Idempotent: inserts are "on conflict do nothing"; then existing tasks are
+// brought in line with the plan, but only forwards and never once the founder has accepted or released them
+// (the app owns those decisions; the repo owns the plan text and agent evidence). Contains no people, churches or credentials.
 // Usage: node scripts/build-missionform.mjs
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -63,6 +65,17 @@ from _ws w on conflict do nothing;`);
     const summary = q('Claude (build session): ' + e);
     out.push(`insert into evidence (workspace_id, task_id, kind, summary, submitted_via) select workspace_id, id, 'test_run', ${summary}, 'agent_manual' from tasks t where workspace_id = (select id from _ws) and ref = ${q(t.ref)} and not exists (select 1 from evidence e where e.task_id = t.id and e.summary = ${summary});`);
   }
+}
+// Sync tasks that already exist: plan wording, estimates and release follow the repo; status only moves forward.
+// Accepted, released or deferred tasks are the founder's and are never touched.
+const rank = `case %s when 'in_development' then 1 when 'review' then 2 when 'testing' then 3 when 'accepted' then 4 when 'released' then 5 else 0 end`;
+for (const t of tasks) {
+  const desc = `Workstream ${t.workstream}. Sources: ${t.sources}.`;
+  const s = q(status(t));
+  out.push(`update tasks set module = ${q(t.module)}, title = ${q(t.title)}, description = ${q(desc)}, source_section = ${q(t.workstream)}, est_engineering_minutes = ${t.eng}, est_founder_minutes = ${t.founder}, security_critical = ${t.security}, target_release_id = ${rel(t.release)}, acceptance_criteria = ${q(t.acceptance.join('\n'))},
+  status = case when ${rank.replace('%s', s)} > ${rank.replace('%s', 'status::text')} or (${s} = 'blocked' and status in ('backlog', 'ready')) then ${s}::task_status else status end,
+  blocked_reason = case when ${s} = 'blocked' and status in ('backlog', 'ready', 'blocked') then ${q(t.blocked ?? null)} else blocked_reason end
+where workspace_id = (select id from _ws) and ref = ${q(t.ref)} and status not in ('accepted', 'released', 'deferred');`);
 }
 for (const t of tasks) for (const d of t.deps) {
   out.push(`insert into task_dependencies (workspace_id, task_id, depends_on_id) select a.workspace_id, a.id, b.id from tasks a join tasks b on b.workspace_id = a.workspace_id where a.workspace_id = (select id from _ws) and a.ref = ${q(t.ref)} and b.ref = ${q(d)} on conflict do nothing;`);
