@@ -312,7 +312,8 @@
       "security": false,
       "acceptance": [
         "A staff member builds a new role pathway end to end without code.",
-        "Preview shows exactly what a volunteer will see."
+        "Preview shows exactly what a volunteer will see.",
+        "Publishing a change reaches new people only; an admin can choose to move everyone already on the pathway to the new version, and the move is recorded."
       ],
       "sources": "DIR-001 WS3; AUTH-001 priority 3",
       "blocked": null,
@@ -353,7 +354,10 @@
       "security": true,
       "acceptance": [
         "Readiness can't be confirmed while a required safeguarding item is incomplete.",
-        "Mentor notes are visible only to the roles the church allows."
+        "Mentor notes are visible only to the roles the church allows.",
+        "A leader invites a person by name; the person accepts or declines, and a decline reaches the leader kindly.",
+        "Leaders can write a note to a volunteer and see who has said they might be interested in leading.",
+        "Until Planning Center Forms are connected, a leader can mark the child safety policy signed, recorded with their name and date."
       ],
       "sources": "DIR-001 WS6",
       "blocked": null,
@@ -438,7 +442,8 @@
       "acceptance": [
         "Matching uses Planning Center IDs, never email alone.",
         "A failed sync is visible with its reason and can be retried.",
-        "Nothing is written to Planning Center."
+        "Nothing is written to Planning Center.",
+        "Background-check status is read from Planning Center People and shown, never stored as MissionForm's own check or re-run here."
       ],
       "sources": "DIR-001 WS5",
       "blocked": null,
