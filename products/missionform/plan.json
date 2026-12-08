@@ -321,7 +321,10 @@
       ],
       "sources": "DIR-001 WS3; AUTH-001 priority 3",
       "blocked": null,
-      "status": "todo"
+      "status": "review",
+      "evidence": [
+        "missionform PR #12 (migration 0011). Admins/staff edit a pathway through its draft version (add, edit, reorder, remove steps; link documents, flagged if not approved), preview through the volunteer screen component, publish; copy a role pathway for another role; archive stops new enrollments. Publishing reaches new people only; 'move everyone' writes append-only enrollment_moves rows (who, when, from, to) and keeps all recorded progress. 82/82 database tests (9 new); hosted-deploy rehearsal passes; browser run as Dana, Ben and Sam including the move; no sideways scroll at 390 px. Shell colours remain the open MF-DES-001 question."
+      ]
     },
     {
       "ref": "MF-016",
