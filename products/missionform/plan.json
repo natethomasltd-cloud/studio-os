@@ -494,7 +494,10 @@
       ],
       "sources": "DIR-001 WS7",
       "blocked": "Founder decision F-04: paid hosting approval",
-      "status": "todo"
+      "status": "todo",
+      "evidence": [
+        "Development environment only (pilot hosting still needs F-04): Supabase missionform-dev (own MissionForm org, free plan, us-east-1, Data API off, sign-ups off, TOTP on). First CI deploy, run 48112209765 on main: verified TLS, Postgres 17.12, migrations 0001-0005 applied with checksum ledger, fictional churches loaded, 9 of 9 isolation checks passed on the hosted database."
+      ]
     },
     {
       "ref": "MF-025",
