@@ -66,7 +66,7 @@
       "blocked": null,
       "status": "review",
       "evidence": [
-        "Repository built (commit 8cf99c7, local; push waits for the empty GitHub repo natethomasltd-cloud/missionform). npm run typecheck clean; npm run build clean; CI workflow runs checksum, test:db, typecheck, build."
+        "Repository natethomasltd-cloud/missionform pushed at 8cf99c7. GitHub Actions CI run 48080089340 passed: prototype checksum, test:db (21 of 21), typecheck, build."
       ]
     },
     {
