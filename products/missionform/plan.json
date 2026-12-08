@@ -115,7 +115,8 @@
       "blocked": null,
       "status": "review",
       "evidence": [
-        "PR #1, CI run 48082430729 passed. Migration 0004: admin and staff powers need a second-factor session (aal2), enforced in the database and tested both ways. Supabase Auth sign-in, TOTP verify and enrollment, invitation and recovery links. NOT yet verified against a live Supabase project (none exists; needs founder approval)."
+        "PR #1, CI run 48082430729 passed. Migration 0004: admin and staff powers need a second-factor session (aal2), enforced in the database and tested both ways. Supabase Auth sign-in, TOTP verify and enrollment, invitation and recovery links. NOT yet verified against a live Supabase project (none exists; needs founder approval).",
+        "Verified live 2026-12-08 on missionform-one.vercel.app against Supabase missionform-dev: founder's own account (created in the dashboard, linked to fictional admin Dana by CI run 48122188768) signed in with password, then landed on Riverbend as Church admin with no 'signed in without your second step' notice, i.e. a second-factor session. Supabase's default invite link needed PR #6 (free plan locks email templates)."
       ]
     },
     {
