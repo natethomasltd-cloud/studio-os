@@ -371,7 +371,10 @@
       ],
       "sources": "DIR-001 WS6",
       "blocked": null,
-      "status": "todo"
+      "status": "review",
+      "evidence": [
+        "missionform PR #14 (migration 0013). Mentor view (mentees, reflections, notes, feedback suggesting a conversation); leader view (ready-for-conversation with safeguarding flag, record ready/not yet, stage lanes, unanswered and declined, safeguarding table, encourage, future leaders, mentors, procedure updates with read status, invite by name with a personal word); volunteer sees invitation word, notes, ready confirmation and update banners; admin chooses who reads mentor feedback. Criteria: ready refused while safeguarding incomplete (tested + browser); feedback readers per church setting (tested + browser); invitation/decline, leader notes, future leaders, hand-marked policy built. 92/92 database tests (6 new); hosted-deploy rehearsal passes; full browser walk-through as Ben, Sam, Maria and Dana; no console errors."
+      ]
     },
     {
       "ref": "MF-018",
