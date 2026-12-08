@@ -199,7 +199,10 @@
       ],
       "sources": "DIR-001 WS4",
       "blocked": null,
-      "status": "todo"
+      "status": "review",
+      "evidence": [
+        "PR #2 (natethomasltd-cloud/missionform), CI run 48086187573 passed. Migration 0005 workflow enforced by trigger; 12 workflow tests (test:db 37 of 37). Browser run as four fictional people: drafts hidden until approved; approved revisions immutable; review dates restart on approval; archived hidden from members; other church gets 404. Open: F-07 approver rule (self-approval currently allowed)."
+      ]
     },
     {
       "ref": "MF-011",
