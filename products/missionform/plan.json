@@ -345,7 +345,10 @@
       ],
       "sources": "DIR-001 WS6; AUTH-001 priority 1",
       "blocked": null,
-      "status": "todo"
+      "status": "review",
+      "evidence": [
+        "missionform PR #13 (migration 0012). Shell restyled per MF-D-22 (charcoal frame, church accent kept AA-safe, MissionForm orange where no church is in view, 'Built with MissionForm' footer). Prototype volunteer screens S2-S5 on live data: invitation (accept, decline, step back, restart; append-only), home with computed progress and one next action, lessons from approved words only with the practice situation (never stored) and reflection (append-only), step pages for every kind. 86/86 database tests (4 new); hosted-deploy rehearsal passes; browser run at 390x844 with touch, invite to lesson done; no sideways scroll. Not yet: procedure-update banner (S6, MF-017/022), photos and video (MF-011), shadow dates (MF-021)."
+      ]
     },
     {
       "ref": "MF-017",
