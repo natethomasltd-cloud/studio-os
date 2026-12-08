@@ -484,7 +484,10 @@
       ],
       "sources": "DIR-001 WS4",
       "blocked": null,
-      "status": "todo"
+      "status": "review",
+      "evidence": [
+        "missionform PR #17 (migration 0016). Document pages show every pathway step that teaches the document and how many people are on it, before approval; after approval a leader publishes an update naming the document; volunteers see lessons finished before the change marked Updated. knowledge_impact() runs as the caller (other churches see nothing). 99/99 database tests (3 new); hosted-deploy rehearsal passes; browser-verified as Ben and Jordan."
+      ]
     },
     {
       "ref": "MF-023",
