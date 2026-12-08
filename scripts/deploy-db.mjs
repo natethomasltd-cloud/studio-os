@@ -75,6 +75,19 @@ if (!applied.has(boot) && !(await one(`select 1 x from workspaces where key = 'S
   } catch (e) { await client.query('rollback'); console.error(`${boot} failed: ${e.message}`); process.exit(1); }
 }
 
+// ---------- Product workspaces (every run) ----------
+// Idempotent: creates what's missing and moves existing tasks forward to match the plan; never touches a task the
+// founder has accepted, released or deferred, and never edits verified evidence (both enforced in the SQL and by triggers).
+for (const product of ['bootstrap/missionform.sql']) {
+  const sql = readFileSync(join(root, 'supabase', product), 'utf8');
+  await client.query('begin');
+  try {
+    await client.query(sql);
+    await client.query('commit');
+    log(`synced ${product}`);
+  } catch (e) { await client.query('rollback'); console.error(`${product} failed: ${e.message}`); process.exit(1); }
+}
+
 // ---------- Founder provisioning ----------
 const email = process.env.FOUNDER_EMAIL?.trim().toLowerCase();
 let founderId = (await one(`select user_id from studio_members where role = 'founder' and active limit 1`))?.user_id ?? null;
