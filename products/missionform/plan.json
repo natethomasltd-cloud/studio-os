@@ -138,7 +138,10 @@
       ],
       "sources": "DIR-001 WS3, WS7",
       "blocked": null,
-      "status": "todo"
+      "status": "review",
+      "evidence": [
+        "missionform PR #11 (migration 0010). Audit: write_audit() names archive, restore and revoke with actor and church; church row, external IDs, sync runs and templates now audited; a test fails if any church_id table lacks an audit trigger; audit log append-only. No hard deletes: delete rights removed, and a before-delete trigger refuses people, structure, knowledge, pathways, progress, approvers and the audit log even for privileged connections; erasing a whole church (MF-035) is the only exit and must be declared. 73/73 database tests (9 new); hosted-deploy rehearsal passes, including a new no-hard-delete check. Outbox deferred to its first consumer (MF-D-20)."
+      ]
     },
     {
       "ref": "MF-006",
@@ -203,7 +206,8 @@
       "blocked": null,
       "status": "review",
       "evidence": [
-        "PR #2 (natethomasltd-cloud/missionform), CI run 48086187573 passed. Migration 0005 workflow enforced by trigger; 12 workflow tests (test:db 37 of 37). Browser run as four fictional people: drafts hidden until approved; approved revisions immutable; review dates restart on approval; archived hidden from members; other church gets 404. Open: F-07 approver rule (self-approval currently allowed)."
+        "PR #2 (natethomasltd-cloud/missionform), CI run 48086187573 passed. Migration 0005 workflow enforced by trigger; 12 workflow tests (test:db 37 of 37). Browser run as four fictional people: drafts hidden until approved; approved revisions immutable; review dates restart on approval; archived hidden from members; other church gets 404. Open: F-07 approver rule (self-approval currently allowed).",
+        "Update: the open point in the first report is closed. Self-approval was removed by named approvers in missionform PR #7 (F-07, MF-D-15). Criterion 3 today: overdue records carry a red 'Review due' tag in the library and a due-within-14-days list exists; there is no notification to the owner."
       ]
     },
     {
