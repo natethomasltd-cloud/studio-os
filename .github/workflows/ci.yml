@@ -7,7 +7,9 @@ on:
       founder_email:
         description: Email of the Supabase Auth user to provision as founder (optional)
         required: false
-concurrency: { group: deploy-db-${{ github.ref }}, cancel-in-progress: false }
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   check:
     runs-on: ubuntu-latest
