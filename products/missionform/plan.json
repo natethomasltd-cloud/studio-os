@@ -342,7 +342,8 @@
       "security": false,
       "acceptance": [
         "Every prototype volunteer screen exists with the same flow.",
-        "Works on a phone one-handed."
+        "Works on a phone one-handed.",
+        "The shell follows MF-D-22: MissionForm's charcoal frame and warm neutrals, the church's logo in the header, the church's accent wherever MissionForm orange would be, and 'Built with MissionForm' small and neutral in the footer."
       ],
       "sources": "DIR-001 WS6; AUTH-001 priority 1",
       "blocked": null,
@@ -394,7 +395,9 @@
       "security": false,
       "acceptance": [
         "A new fictional church is configured and launched without engineering.",
-        "Launch is blocked until required approvals are recorded."
+        "Launch is blocked until required approvals are recorded.",
+        "A church admin uploads a full-colour logo, stored privately for that church.",
+        "MissionForm suggests a palette from the logo; the admin accepts it or chooses their own, and every colour is adjusted to pass WCAG AA before it is used."
       ],
       "sources": "DIR-001 WS1",
       "blocked": null,
