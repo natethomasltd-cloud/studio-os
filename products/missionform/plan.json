@@ -519,7 +519,8 @@
       "blocked": null,
       "status": "in_development",
       "evidence": [
-        "missionform PR #20. tests/db/scenarios.test.js runs four WS8 stories in CI against a fresh database, each step as the person who does it: Cedar Hill sets up and launches with no engineering while neither church sees the other; Sam goes from invitation to first Sunday (accept before progress, mentor-only steps, shadow Sunday, safeguarding gate with the background check from Planning Center only, named readiness decision, no score columns); the Greeter pathway is changed in the studio and people move only on move-everyone with progress kept; a knowledge change shows its reach before approval and reaches people who already learned it. Isolation for every table stays in isolation.test.js. 104/104 database tests. Planning Center scenarios join with MF-021 (a dependency), so this stays in development until then."
+        "missionform PR #20. tests/db/scenarios.test.js runs four WS8 stories in CI against a fresh database, each step as the person who does it: Cedar Hill sets up and launches with no engineering while neither church sees the other; Sam goes from invitation to first Sunday (accept before progress, mentor-only steps, shadow Sunday, safeguarding gate with the background check from Planning Center only, named readiness decision, no score columns); the Greeter pathway is changed in the studio and people move only on move-everyone with progress kept; a knowledge change shows its reach before approval and reaches people who already learned it. Isolation for every table stays in isolation.test.js. 104/104 database tests. Planning Center scenarios join with MF-021 (a dependency), so this stays in development until then.",
+        "missionform PR #28 (OVERWATCH review 001). Added to the suite: Playwright end-to-end in CI (every main screen as its user at desktop and phone width, leader-invites-volunteer flow), WCAG 2.1 AA axe scan failing on serious/critical (all pass; scanner verified against planted faults), MF-DES-001 screenshots kept as the mf-des-001-screens artifact, npm audit, restore rehearsal. Privacy matrix and suspension/termination tests: 122/122 database tests; e2e 19 passed, 1 skipped by design. Fixed in 0023: journeys visible per journey (a leader saw a person's journeys in other ministries), suspended churches read-only, terminated churches unreachable through role checks; app refuses a hosted database without its CA."
       ]
     },
     {
@@ -542,7 +543,8 @@
       "blocked": "Founder decision F-04: paid hosting approval",
       "status": "todo",
       "evidence": [
-        "Development environment only (pilot hosting still needs F-04): Supabase missionform-dev (own MissionForm org, free plan, us-east-1, Data API off, sign-ups off, TOTP on). First CI deploy, run 48112209765 on main: verified TLS, Postgres 17.12, migrations 0001-0005 applied with checksum ledger, fictional churches loaded, 9 of 9 isolation checks passed on the hosted database."
+        "Development environment only (pilot hosting still needs F-04): Supabase missionform-dev (own MissionForm org, free plan, us-east-1, Data API off, sign-ups off, TOTP on). First CI deploy, run 48112209765 on main: verified TLS, Postgres 17.12, migrations 0001-0005 applied with checksum ledger, fictional churches loaded, 9 of 9 isolation checks passed on the hosted database.",
+        "Groundwork from OVERWATCH review 001 (missionform PR #28): scripts/restore-rehearsal.sh (dump, restore, compare rows, policies, triggers, functions and RLS) runs in CI; docs/RECOVERY.md is the current runbook with the pilot items that wait on F-04."
       ]
     },
     {
