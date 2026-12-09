@@ -24,8 +24,8 @@ jobs:
       DATABASE_URL: postgresql://studio:studio@localhost:5432/studio_test
       SESSION_SECRET: ci-only-not-a-secret-0123456789abcdef
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: node scripts/build-backlog.mjs && node scripts/build-seed.mjs && git diff --exit-code -- backlog docs/BACKLOG.md supabase/seed.sql supabase/bootstrap
@@ -46,8 +46,8 @@ jobs:
       DATABASE_CA_CERT: ${{ secrets.SUPABASE_CA_CERT }}
       FOUNDER_EMAIL: ${{ inputs.founder_email }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - name: Apply migrations, import backlog, verify policies
