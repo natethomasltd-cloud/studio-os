@@ -517,7 +517,10 @@
       ],
       "sources": "DIR-001 WS8",
       "blocked": null,
-      "status": "todo"
+      "status": "in_development",
+      "evidence": [
+        "missionform PR #20. tests/db/scenarios.test.js runs four WS8 stories in CI against a fresh database, each step as the person who does it: Cedar Hill sets up and launches with no engineering while neither church sees the other; Sam goes from invitation to first Sunday (accept before progress, mentor-only steps, shadow Sunday, safeguarding gate with the background check from Planning Center only, named readiness decision, no score columns); the Greeter pathway is changed in the studio and people move only on move-everyone with progress kept; a knowledge change shows its reach before approval and reaches people who already learned it. Isolation for every table stays in isolation.test.js. 104/104 database tests. Planning Center scenarios join with MF-021 (a dependency), so this stays in development until then."
+      ]
     },
     {
       "ref": "MF-024",
